@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commands — prismbot.xyz</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .cmd-container { max-width: 1100px; margin: 3rem auto; padding: 0 1.5rem; position: relative; z-index: 2; }
+    .cmd-header { text-align: center; margin-bottom: 2.5rem; }
+    .cmd-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .cmd-header span { color: #22d3ee; }
+    .cmd-controls { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .bot-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tab-btn {
+      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.1);
+      color: #cbd5e1; padding: 0.6rem 1.1rem; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active, .tab-btn:hover { background: rgba(34, 211, 238, 0.15); border-color: #22d3ee; color: #fff; }
+    .cmd-search {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.12);
+      color: #fff; padding: 0.65rem 1rem; border-radius: 8px; min-width: 260px;
+    }
+    .module-group { margin-bottom: 2.2rem; }
+    .module-title { font-size: 1.2rem; color: #22d3ee; margin-bottom: 0.9rem; font-weight: 700; }
+    .cmd-grid { display: grid; gap: 0.85rem; }
+    .cmd-card {
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .cmd-card:hover { border-color: rgba(34, 211, 238, 0.4); }
+    .cmd-name { font-family: monospace; font-size: 1.05rem; color: #fff; font-weight: 700; }
+    .cmd-usage {
+      font-family: monospace; font-size: 0.85rem; color: #94a3b8;
+      background: rgba(0,0,0,0.35); padding: 0.2rem 0.5rem; border-radius: 5px; margin-left: 0.5rem;
+    }
+    .cmd-desc { color: #cbd5e1; font-size: 0.92rem; margin-top: 0.35rem; }
+    .cmd-meta { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+    .perm-badge {
+      font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+    .copy-btn {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      color: #fff; padding: 0.35rem 0.7rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
+    }
+    .copy-btn:hover { background: #22d3ee; color: #050811; }
+  </style>
+<link rel="stylesheet" href="/css/prism-fx.css?v=3">
+</head>
+<body>
+  <canvas id="stars-canvas"></canvas>
+
+  <main class="cmd-container">
+    <div style="margin-bottom: 1rem;">
+      <a href="/index.html" style="color:#22d3ee; text-decoration:none; font-weight:600;">← Back to prismbot.xyz</a>
+    </div>
+    <div class="cmd-header">
+      <h1>Explore <span>prismbot.xyz Commands</span></h1>
+      <p style="color:#94a3b8;">Search slash commands, check required permissions, and preview Premium perks.</p>
+    </div>
+
+    <div class="cmd-controls">
+      <div class="bot-tabs" id="botTabs">
+        <button class="tab-btn active" data-bot="prism">Prism</button>
+        <button class="tab-btn" data-bot="prismapalooza">Prismapalooza</button>
+        </div>
+      <input type="text" id="cmdSearch" class="cmd-search" placeholder="Search commands (e.g. /ban, /fish)..." />
+    </div>
+
+    <div id="commandsList"></div>
+  </main>
+
+  <script src="/js/stars.js"></script>
+  <script src="/js/bots-data.js"></script>
+  <script>
+    let currentBot = "prism";
+    const listEl = document.getElementById("commandsList");
+    const searchEl = document.getElementById("cmdSearch");
+
+    function renderCommands() {
+      const dataSource = typeof PRISM_BOTS !== "undefined" ? PRISM_BOTS : (typeof BOTS_DATA !== "undefined" ? BOTS_DATA : {});
+      const bot = Array.isArray(dataSource) ? dataSource.find(b => b.id === currentBot) : dataSource[currentBot];
+      if (!bot) return;
+
+      const query = searchEl.value.toLowerCase().trim();
+      listEl.innerHTML = "";
+
+      (bot.modules || bot.categories || []).forEach(mod => {
+        const cmds = mod.commands || [];
+        const filtered = cmds.filter(c =>
+          (c.name || "").toLowerCase().includes(query) || (c.desc || c.description || "").toLowerCase().includes(query)
+        );
+        if (!filtered.length) return;
+
+        const section = document.createElement("div");
+        section.className = "module-group";
+        section.innerHTML = `<div class="module-title">${mod.name}</div>`;
+
+        const grid = document.createElement("div");
+        grid.className = "cmd-grid";
+
+        filtered.forEach(cmd => {
+          const usage = cmd.usage || cmd.name;
+          const desc = cmd.desc || cmd.description || "";
+          const perm = cmd.perm || cmd.permission || "Everyone";
+          const card = document.createElement("div");
+          card.className = "cmd-card";
+          card.innerHTML = `<div><div><span class="cmd-name">${cmd.name}</span><span class="cmd-usage">${usage}</span></div><div class="cmd-desc">${desc}</div></div><div class="cmd-meta"><span class="perm-badge">${perm}</span><button class="copy-btn" onclick="copyCmd('${usage}', this)">Copy</button></div>`;
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        listEl.appendChild(section);
+      });
+    }
+
+    function copyCmd(text, btn) {
+      navigator.clipboard.writeText(text);
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy"), 1500);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentBot = btn.dataset.bot;
+        renderCommands();
+      });
+    });
+
+    searchEl.addEventListener("input", renderCommands);
+    renderCommands();
+  </script>
+</body>
+</html>

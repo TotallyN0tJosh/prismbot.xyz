@@ -1,0 +1,195 @@
+const PRISM_BOTS = {
+  prism: {
+    id: "prism", online: true,
+    name: "Prism",
+    badgeText: "Moderation & Security",
+    shortDesc: "All-in-one moderation, AutoMod, raid security, logging, Roblox group sync, and ER:LC private server tools.",
+    tagline: "Server Security, Moderation, Roblox & ER:LC Management",
+    logo: "/assets/prism-logo.svg",
+    modules: [
+      {
+        id: "moderation",
+        name: "Moderation & Cases",
+        tier: "standard",
+        desc: "Case-tracked punishments, channel lockdowns, slowmode, and staff management.",
+        toggles: ["DM User on Punishment", "Auto-Delete Mod Command", "Require Case Reason", "Log All Cases"],
+        commands: [
+          { name: "/warn", tier: "standard", desc: "Warn a member and record a case ID." },
+          { name: "/delwarn", tier: "standard", desc: "Remove a warning case from a user." },
+          { name: "/note", tier: "standard", desc: "Add a private moderator note to a member." },
+          { name: "/mute", tier: "standard", desc: "Timeout or mute a member with a reason." },
+          { name: "/kick", tier: "standard", desc: "Kick a member from the server." },
+          { name: "/ban", tier: "standard", desc: "Ban a member and log the case." },
+          { name: "/purge", tier: "standard", desc: "Bulk delete messages in a channel." },
+          { name: "/lockall", tier: "standard", desc: "Lock all public channels during an emergency." }
+        ]
+      },
+      {
+        id: "automod",
+        name: "Automoderation",
+        tier: "standard",
+        desc: "Instant rule enforcement against spam, invites, bad words, and mention floods.",
+        toggles: ["Anti-Spam & Flood", "Invite Link Blocker", "Bad Word Filter", "Mass Mention Shield"],
+        commands: [
+          { name: "/automod enable", tier: "standard", desc: "Enable an automated chat filter rule." },
+          { name: "/automod list", tier: "standard", desc: "View all active AutoMod filters." },
+          { name: "/testfilter", tier: "standard", desc: "Test text against your active AutoMod rules." }
+        ]
+      },
+      {
+        id: "security",
+        name: "Security & Staff",
+        tier: "standard",
+        desc: "Protect your server against raids, young accounts, and track staff promotions & infractions.",
+        toggles: ["Anti-Raid Join Gate", "Minimum Account Age Check", "Staff Promotion Logs", "Infraction Tracking"],
+        commands: [
+          { name: "/raidmode", tier: "standard", desc: "Activate raid protection during join surges." },
+          { name: "/minage", tier: "standard", desc: "Require a minimum Discord account age to join." },
+          { name: "/promote", tier: "standard", desc: "Promote a staff member and log the rank change." },
+          { name: "/infract", tier: "standard", desc: "Issue a formal staff infraction." }
+        ]
+      },
+      {
+        id: "logging",
+        name: "Logging",
+        tier: "standard",
+        desc: "Full audit trail of message edits, deletes, role changes, and member activity.",
+        toggles: ["Bulk Message Delete", "Message Delete", "Message Edit", "Command Logs", "Member Join/Leave", "Role Updates"],
+        commands: [
+          { name: "/logssetup", tier: "standard", desc: "Configure audit and moderation log channels." },
+          { name: "/modlogs", tier: "standard", desc: "Look up moderation history for any member." },
+          { name: "/snipe", tier: "standard", desc: "View the last deleted message in a channel." }
+        ]
+      },
+      {
+        id: "welcome",
+        name: "Welcome & Role Management",
+        tier: "standard",
+        desc: "Greet new members with custom embeds, auto-roles, and self-assign reaction role panels.",
+        toggles: ["Welcome Embed Cards", "Auto-Role on Join", "Reaction Role Buttons", "Server Member Counter"],
+        commands: [
+          { name: "/welcome", tier: "standard", desc: "Configure custom welcome messages and embeds." },
+          { name: "/autorole", tier: "standard", desc: "Assign automatic roles when new members join." },
+          { name: "/reactionrole", tier: "standard", desc: "Create interactive self-assign role panels." }
+        ]
+      },
+      {
+        id: "utility",
+        name: "Utility & Setup",
+        tier: "standard",
+        desc: "Guided /setup wizard, giveaways, starboard, suggestions, embeds, and reminders.",
+        toggles: ["Guided /setup Wizard", "Starboard Highlights", "Community Suggestions", "Timed Giveaways"],
+        commands: [
+          { name: "/setup", tier: "standard", desc: "Run the guided one-command server setup wizard." },
+          { name: "/starboard", tier: "standard", desc: "Configure starboard channel and threshold." },
+          { name: "/giveaway", tier: "standard", desc: "Start or manage server giveaways." },
+          { name: "/info", tier: "standard", desc: "View Prism status, invite, and website links." }
+        ]
+      },
+      {
+        id: "roblox",
+        name: "Roblox & Group Sync",
+        tier: "premium",
+        desc: "Roblox account verification panels, group rank role sync, group locks, and live shout alerts.",
+        toggles: ["Roblox Verification Panel", "Auto Group Rank Sync", "Group Role Locks", "Live Group Shout Feed"],
+        commands: [
+          { name: "/verify", tier: "premium", desc: "Verify and link your Roblox account." },
+          { name: "/verifychannel", tier: "premium", desc: "Post a persistent Roblox verification panel." },
+          { name: "/groupbind", tier: "premium", desc: "Bind Roblox group ranks to Discord roles & shouts." },
+          { name: "/grouplock", tier: "premium", desc: "Require Roblox group membership for specific roles." }
+        ]
+      },
+      {
+        id: "erlc",
+        name: "ER:LC Private Server & Sessions",
+        tier: "premium",
+        desc: "PRC API live server control, sticky session status boards, and session start/boost/poll workflows.",
+        toggles: ["PRC API Live Player Sync", "Sticky Live Session Board", "Session Start/Boost/Poll Alerts", "Remote Server Logs"],
+        commands: [
+          { name: "/erlc setup", tier: "premium", desc: "Connect your ER:LC private server via PRC API." },
+          { name: "/erlc players", tier: "premium", desc: "List players currently in your ER:LC server." },
+          { name: "/sessionsetup", tier: "premium", desc: "Configure the sticky live session status embed." },
+          { name: "/session", tier: "premium", desc: "Start, boost, remind, poll, or shut down a session." }
+        ]
+      },
+      {
+        id: "forms_appeals",
+        name: "Ban Appeals, Custom Forms & Branding",
+        tier: "premium",
+        desc: "In-Discord ban appeal docket, custom application forms with auto-roles, ban evader scan, and custom bot profile.",
+        toggles: ["In-Discord Ban Appeal Portal", "Custom Application Forms", "Ban Evader Alt Scanner", "Per-Server Bot Avatar & Banner"],
+        commands: [
+          { name: "/banappeal setup", tier: "premium", desc: "Set up an in-Discord ban appeal portal & docket." },
+          { name: "/forms create", tier: "premium", desc: "Create a custom application form." },
+          { name: "/banevaders", tier: "premium", desc: "Scan for suspected ban-evading alt accounts." },
+          { name: "/botprofile", tier: "premium", desc: "Customize Prism's avatar, banner, and nickname per server." }
+        ]
+      }
+    ]
+  },
+  prismapalooza: {
+    id: "prismapalooza", online: true,
+    name: "Prismapalooza",
+    badgeText: "Economy & Mini-Games",
+    shortDesc: "Engage your community with wallet & bank economies, daily streaks, server shops, and 11 interactive mini-games.",
+    tagline: "Eco-Friendly Server Economy, Jobs, Shops & Mini-Games",
+    logo: "/assets/prismapalooza-logo.webp",
+    modules: [
+      {
+        id: "economy",
+        name: "Core Economy & Banking",
+        tier: "standard",
+        desc: "Wallet and bank balances, daily/weekly/monthly claims, work shifts, trading, and leaderboards.",
+        toggles: ["Wallet & Bank Protection", "Daily/Weekly/Monthly Streaks", "Player-to-Player Transfers", "Networth Leaderboard"],
+        commands: [
+          { name: "/balance", tier: "standard", desc: "Check your wallet, bank, and networth rank." },
+          { name: "/daily", tier: "standard", desc: "Claim your daily coin payout." },
+          { name: "/work", tier: "standard", desc: "Complete a work shift for coins." },
+          { name: "/pay", tier: "standard", desc: "Send coins to another member." },
+          { name: "/leaderboard", tier: "standard", desc: "View the richest members in the server." }
+        ]
+      },
+      {
+        id: "minigames",
+        name: "Mini-Games & Quests",
+        tier: "standard",
+        desc: "11 non-gambling interactive mini-games including fishing, mining, hunting, trivia, and duels.",
+        toggles: ["Fish, Mine, Hunt & Dig Loops", "Trivia, Scramble & Math", "Friendly Player Duels", "Milestone Achievements"],
+        commands: [
+          { name: "/fish", tier: "standard", desc: "Cast a line to catch fish and rare loot." },
+          { name: "/mine", tier: "standard", desc: "Mine ores and gems for coins." },
+          { name: "/trivia", tier: "standard", desc: "Answer trivia questions for coins." },
+          { name: "/duel", tier: "standard", desc: "Challenge another member to a friendly duel." }
+        ]
+      },
+      {
+        id: "shop",
+        name: "Server Shop & Inventory",
+        tier: "standard",
+        desc: "Create store items, grant role rewards, manage inventories, and gift items.",
+        toggles: ["Server Item Store", "Auto-Role Shop Rewards", "Usable Consumable Items", "Item Gifting"],
+        commands: [
+          { name: "/shop", tier: "standard", desc: "Browse available items and role rewards." },
+          { name: "/buy", tier: "standard", desc: "Purchase an item from the server store." },
+          { name: "/inventory", tier: "standard", desc: "View your owned items." },
+          { name: "/use", tier: "standard", desc: "Use or redeem an item from your inventory." }
+        ]
+      },
+      {
+        id: "eco_premium",
+        name: "Custom Economy & Admin Suite",
+        tier: "premium",
+        desc: "Custom currency emoji, role income & multipliers, custom shop items, and bulk economy controls.",
+        toggles: ["Custom Currency Symbol", "Role Income & Multipliers", "Counting Channel Rewards", "Custom Server Bot Profile"],
+        commands: [
+          { name: "/set-currency", tier: "premium", desc: "Customize your server's currency icon and name." },
+          { name: "/role-income", tier: "premium", desc: "Set automated role payouts and multipliers." },
+          { name: "/create-item", tier: "premium", desc: "Create custom shop items with role rewards." },
+          { name: "/pay-all", tier: "premium", desc: "Send a server-wide stimulus payout." },
+          { name: "/counting", tier: "premium", desc: "Configure a reward counting channel." }
+        ]
+      }
+    ]
+  }
+};
+window.PRISM_BOTS = PRISM_BOTS;

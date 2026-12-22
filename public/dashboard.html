@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — prismbot.xyz</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .dash-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 36px 0; min-height: 75vh; }
+    @media (max-width: 820px) { .dash-wrap { grid-template-columns: 1fr; } }
+    .sidebar { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; height: fit-content; }
+    .side-btn {
+      width: 100%; text-align: left; background: transparent; border: none; color: var(--muted);
+      padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; margin-bottom: 4px; transition: 0.15s;
+    }
+    .side-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .side-btn.active { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+    .srv-icon { width: 52px; height: 52px; border-radius: 14px; object-fit: cover; background: var(--surface-hover); display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; }
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 20px 0 28px; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+    input[type="text"], select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-top: 6px; }
+  </style>
+<link rel="stylesheet" href="/css/prism-fx.css?v=3">
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="/" class="brand"><img src="/assets/prism-logo.svg" alt="Prism Logo" style="width:38px;height:38px;border-radius:10px;box-shadow:0 0 18px var(--emerald-glow);object-fit:cover;" /><span>prismbot<span style="color:var(--emerald)">.xyz</span></span></a>
+      <div class="nav-links" id="navAuth">
+        <a href="/">Home</a>
+        <a href="/bots.html">Our Bots</a>
+        <a href="/auth/discord" class="btn btn-primary" style="padding:8px 16px;">Login with Discord</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="dashRoot">
+    <div style="text-align:center;padding:80px 0;color:var(--muted);">Loading dashboard...</div>
+  </main>
+
+  <footer><div class="container">© 2026 prismbot.xyz • Built in 🇺🇸</div></footer>
+
+  <script src="/js/stars.js"></script>
+  <script>
+    let state = { user: null, guilds: [], selectedGuild: null, tab: 'Overview', settings: {} };
+
+    async function init() {
+      const res = await fetch('/api/me');
+      const data = await res.json();
+      if (!data.user) {
+        document.getElementById('dashRoot').innerHTML = `
+          <section class="hero">
+            <h1>Manage Your Server with <span>Prism</span></h1>
+            <p>Sign in with your Discord account to configure Moderation, AutoMod, Security, Logging, and Settings.</p>
+            <a href="/auth/discord" class="btn btn-primary">Login with Discord</a>
+          </section>`;
+        return;
+      }
+      state.user = data.user;
+      state.guilds = data.guilds || [];
+      document.getElementById('navAuth').innerHTML = `
+        <a href="/">Home</a>
+        <a href="/bots.html">Our Bots</a>
+        <span style="color:var(--text);font-weight:600;">${state.user.username}</span>
+        <a href="/auth/logout" class="btn btn-secondary" style="padding:7px 14px;font-size:0.85rem;">Logout</a>`;
+      renderServerSelect();
+    }
+
+    function renderServerSelect() {
+      state.selectedGuild = null;
+      document.getElementById('dashRoot').innerHTML = `
+        <section style="padding:48px 0 24px;">
+          <h1 style="font-size:2rem;margin-bottom:8px;">Select a Server</h1>
+          <p style="color:var(--muted);">Choose a server where you have <strong>Manage Server</strong> permissions.</p>
+        </section>
+        <div class="grid">
+          ${state.guilds.map(g => `
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                ${g.iconUrl ? `<img src="${g.iconUrl}" class="srv-icon" />` : `<div class="srv-icon">${g.name.slice(0,2).toUpperCase()}</div>`}
+                <div>
+                  <h3 style="font-size:1.1rem;">${g.name}</h3>
+                  <div style="color:var(--muted);font-size:0.85rem;">${g.memberCount ? g.memberCount.toLocaleString() + ' members' : 'Discord Server'}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span class="status-pill ${g.installed ? '' : 'offline'}"><span class="dot"></span>${g.installed ? 'Installed' : 'Not Installed'}</span>
+                ${g.installed
+                  ? `<button class="btn btn-primary" style="padding:8px 14px;font-size:0.88rem;" onclick="openGuild('${g.id}')">Manage</button>`
+                  : `<a href="/invite?guild_id=${g.id}" class="btn btn-secondary" style="padding:8px 14px;font-size:0.88rem;">Add Prism</a>`}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    async function openGuild(id) {
+      state.selectedGuild = state.guilds.find(g => g.id === id);
+      state.tab = 'Overview';
+      const res = await fetch(`/api/guild/${id}`);
+      state.settings = await res.json();
+      renderPanel();
+    }
+
+    function switchTab(t) { state.tab = t; renderPanel(); }
+
+    async function saveSettings(patch) {
+      Object.assign(state.settings, patch);
+      await fetch(`/api/guild/${state.selectedGuild.id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state.settings)
+      });
+      renderPanel();
+    }
+
+    function renderPanel() {
+      const g = state.selectedGuild;
+      const tabs = ['Overview', 'Modules', 'Moderation', 'Automod', 'Security', 'Logging', 'Settings'];
+      let content = '';
+
+      if (state.tab === 'Overview') {
+        content = `
+          <h2 style="margin-bottom:6px;">Server Overview</h2>
+          <p style="color:var(--muted);">Live status and installation details for <strong>${g.name}</strong>.</p>
+          <div class="stat-row">
+            <div class="card"><div style="color:var(--muted);font-size:0.85rem;">Server Name</div><div style="font-weight:700;font-size:1.1rem;margin-top:4px;">${g.name}</div></div>
+            <div class="card"><div style="color:var(--muted);font-size:0.85rem;">Total Members</div><div style="font-weight:700;font-size:1.1rem;margin-top:4px;">${(g.memberCount || 0).toLocaleString()}</div></div>
+            <div class="card"><div style="color:var(--muted);font-size:0.85rem;">Prism Status</div><div style="margin-top:6px;"><span class="status-pill"><span class="dot"></span>Online</span></div></div>
+            <div class="card"><div style="color:var(--muted);font-size:0.85rem;">Bot Installation</div><div style="margin-top:6px;"><span class="status-pill ${g.installed ? '' : 'offline'}"><span class="dot"></span>${g.installed ? 'Installed' : 'Not Installed'}</span></div></div>
+          </div>`;
+      } else if (state.tab === 'Modules') {
+        const mods = ['Moderation', 'Automoderation', 'Security', 'Logging', 'Welcome System', 'Role Management', 'Utility Commands'];
+        content = `<h2 style="margin-bottom:16px;">Modules</h2>` + mods.map(m => {
+          const on = state.settings.modules?.[m] !== false;
+          return `<div class="toggle-row"><div><strong>${m}</strong><div style="color:var(--muted);font-size:0.85rem;">Enable or disable ${m} commands in this server.</div></div>
+            <button class="btn ${on ? 'btn-primary' : 'btn-secondary'}" style="padding:7px 14px;" onclick="toggleMod('${m}')">${on ? 'Enabled' : 'Disabled'}</button></div>`;
+        }).join('');
+      } else if (state.tab === 'Moderation') {
+        content = `<h2 style="margin-bottom:16px;">Moderation Settings</h2>
+          <div class="card"><label>Modlog Channel ID<input type="text" id="modlogInput" value="${state.settings.modlogChannel || ''}" placeholder="e.g. 1451822974615556158" /></label>
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="saveSettings({ modlogChannel: document.getElementById('modlogInput').value })">Save Moderation</button></div>`;
+      } else if (state.tab === 'Automod') {
+        content = `<h2 style="margin-bottom:16px;">AutoMod Filters</h2>
+          <div class="toggle-row"><div><strong>Anti-Invite Links</strong><div style="color:var(--muted);font-size:0.85rem;">Automatically block unauthorized Discord invite links.</div></div>
+          <button class="btn ${state.settings.antiInvite ? 'btn-primary' : 'btn-secondary'}" onclick="saveSettings({ antiInvite: !state.settings.antiInvite })">${state.settings.antiInvite ? 'Enabled' : 'Disabled'}</button></div>
+          <div class="toggle-row"><div><strong>Anti-Spam Protection</strong><div style="color:var(--muted);font-size:0.85rem;">Mute users who flood chat rapidly.</div></div>
+          <button class="btn ${state.settings.antiSpam ? 'btn-primary' : 'btn-secondary'}" onclick="saveSettings({ antiSpam: !state.settings.antiSpam })">${state.settings.antiSpam ? 'Enabled' : 'Disabled'}</button></div>`;
+      } else if (state.tab === 'Security') {
+        content = `<h2 style="margin-bottom:16px;">Security &amp; Lockdown</h2>
+          <div class="card"><p style="color:var(--muted);margin-bottom:14px;">Quickly manage emergency channel locks or suspicious join protection.</p>
+          <div class="toggle-row"><div><strong>Raid Lockdown Mode</strong><div style="color:var(--muted);font-size:0.85rem;">Restrict new joins and lock public text channels.</div></div>
+          <button class="btn ${state.settings.lockdown ? 'btn-primary' : 'btn-secondary'}" onclick="saveSettings({ lockdown: !state.settings.lockdown })">${state.settings.lockdown ? 'Active' : 'Off'}</button></div></div>`;
+      } else if (state.tab === 'Logging') {
+        content = `<h2 style="margin-bottom:16px;">Event Logging</h2>
+          <div class="card"><label>Server Logs Channel ID<input type="text" id="logChInput" value="${state.settings.logChannel || ''}" placeholder="Channel ID for deleted/edited messages & joins" /></label>
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="saveSettings({ logChannel: document.getElementById('logChInput').value })">Save Logging</button></div>`;
+      } else if (state.tab === 'Settings') {
+        content = `<h2 style="margin-bottom:16px;">General Settings</h2>
+          <div class="card"><label>Command Prefix<input type="text" id="prefixInput" value="${state.settings.prefix || 'p!'}" maxlength="5" /></label>
+          <label style="display:block;margin-top:14px;">Custom Welcome Message<input type="text" id="welcomeInput" value="${state.settings.welcomeMsg || 'Welcome {user} to {server}!'}" /></label>
+          <button class="btn btn-primary" style="margin-top:16px;" onclick="saveSettings({ prefix: document.getElementById('prefixInput').value, welcomeMsg: document.getElementById('welcomeInput').value })">Save Settings</button></div>`;
+      }
+
+      document.getElementById('dashRoot').innerHTML = `
+        <div class="dash-wrap">
+          <aside class="sidebar">
+            <div style="display:flex;align-items:center;gap:12px;padding:8px 8px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;">
+              ${g.iconUrl ? `<img src="${g.iconUrl}" class="srv-icon" style="width:40px;height:40px;" />` : `<div class="srv-icon" style="width:40px;height:40px;font-size:0.95rem;">${g.name.slice(0,2).toUpperCase()}</div>`}
+              <div style="overflow:hidden;"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${g.name}</div>
+              <a href="#" onclick="renderServerSelect();return false;" style="color:var(--emerald);font-size:0.8rem;text-decoration:none;">← Switch Server</a></div>
+            </div>
+            ${tabs.map(t => `<button class="side-btn ${state.tab === t ? 'active' : ''}" onclick="switchTab('${t}')">${t}</button>`).join('')}
+          </aside>
+          <section>${content}</section>
+        </div>`;
+    }
+
+    window.toggleMod = (m) => {
+
+      const modules = { ...(state.settings.modules || {}) };
+      modules[m] = modules[m] === false ? true : false;
+      saveSettings({ modules });
+    };
+    init();
+  </script>
+</body>
+</html>
