@@ -100,23 +100,23 @@ const PRISM_BOTS = {
         ]
       },
       {
-        id: "erlc",
+        id: "erlc", comingSoon: true,
         name: "ER:LC Private Server & Sessions",
         tier: "premium",
         desc: "PRC API live server control, sticky session status boards, and session start/boost/poll workflows.",
         toggles: ["PRC API Live Player Sync", "Sticky Live Session Board", "Session Start/Boost/Poll Alerts", "Remote Server Logs"],
         commands: [
           { name: "/erlc setup", tier: "premium", desc: "Connect your ER:LC private server via PRC API." },
-          { name: "/erlc players", tier: "premium", desc: "List players currently in your ER:LC server." },
+          { name: "/erlc players", tier: "standard", desc: "List players currently in your ER:LC server." },
           { name: "/sessionsetup", tier: "premium", desc: "Configure the sticky live session status embed." },
           { name: "/session", tier: "premium", desc: "Start, boost, remind, poll, or shut down a session." }
         ]
       },
       {
         id: "forms_appeals",
-        name: "Ban Appeals, Custom Forms & Branding",
+        name: "Advanced AutoMod, Anti-Nuke & Forms",
         tier: "premium",
-        desc: "In-Discord ban appeal docket, custom application forms with auto-roles, ban evader scan, and custom bot profile.",
+        desc: "Advanced AutoMod rules, anti-nuke & snapshot protection, ban appeals, custom forms, and custom bot profile.",
         toggles: ["In-Discord Ban Appeal Portal", "Custom Application Forms", "Ban Evader Alt Scanner", "Per-Server Bot Avatar & Banner"],
         commands: [
           { name: "/banappeal setup", tier: "premium", desc: "Set up an in-Discord ban appeal portal & docket." },
@@ -133,7 +133,7 @@ const PRISM_BOTS = {
     badgeText: "Economy & Mini-Games",
     shortDesc: "Engage your community with wallet & bank economies, daily streaks, server shops, and 11 interactive mini-games.",
     tagline: "Eco-Friendly Server Economy, Jobs, Shops & Mini-Games",
-    logo: "/assets/prismapalooza-logo.webp",
+    logo: "/assets/prismapalooza-logo.png",
     modules: [
       {
         id: "economy",

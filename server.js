@@ -267,4 +267,9 @@ app.get("/api/stats", (req, res) => {
 
 });
 
+app.get("/prism",(req,res)=>res.redirect("/bot.html?id=prism"));
+app.get("/prismapalooza",(req,res)=>res.redirect("/bot.html?id=prismapalooza"));
+
+app.get(["/prism","/prismapalooza"],(req,res)=>res.sendFile(path.join(__dirname,"public","bot.html")));
+
 app.listen(PORT, () => console.log("Prismbot.xyz running at http://localhost:" + PORT));

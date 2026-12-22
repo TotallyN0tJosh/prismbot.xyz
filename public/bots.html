@@ -18,7 +18,7 @@
       </a>
       <div class="nav-links">
         <a href="/">Home</a>
-        <a href="/bots.html" class="active">Our Bots</a>
+        <a href="/bots.html" class="active">Our Services</a>
         <a href="/bot.html?id=prism">Commands</a>
         <a href="/status.html">Status</a>
         <a href="/dashboard.html" class="btn btn-primary" style="padding:8px 16px;">Open Dashboard</a>
@@ -28,8 +28,8 @@
 
   <main class="container">
     <section class="hero" style="padding:64px 0 36px;">
-      <h1>Our <span>Bots</span></h1>
-      <p>Explore the full Prism lineup—from core moderation and security to high-energy server economy.</p>
+      <h1>Our <span>Services</span></h1>
+      <p>Explore the full Prism ecosystem—from server security and automation to community economy.</p>
     </section>
 
     <div class="grid" id="botsGrid"></div>
@@ -56,7 +56,7 @@
           <h3 style="margin:0 0 8px;font-size:1.3rem;">${bot.name}</h3>
           <p style="color:#94a3b8;font-size:0.95rem;margin:0;">${bot.shortDesc}</p>
         </div>
-        <a href="/bot.html?id=${bot.id}" class="btn btn-primary" style="width:100%;text-align:center;">View Bot</a>
+        <a href="/${bot.id}" class="btn btn-primary" style="width:100%;text-align:center;background:linear-gradient(135deg,#38bdf8,#22d3ee);color:#030b10;font-weight:700;display:block;">View Bot</a>
       </div>
     `).join("");
   </script>
