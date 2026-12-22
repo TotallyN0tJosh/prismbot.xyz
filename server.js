@@ -10,6 +10,7 @@ const DATA_DIR = path.join(__dirname, 'data');
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
 app.use(express.json());
+app.get(["/bots.html","/bot.html","/prism","/prismapalooza","/commands.html","/dashboard.html","/dashboard","/status.html"],(req,res)=>res.redirect("/"));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
   secret: process.env.SESSION_SECRET || 'prismbot-xyz-secret-key',
