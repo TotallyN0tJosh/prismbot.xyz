@@ -1,16 +1,69 @@
-/* PRISM SERIOUS ARCHITECTURAL THEME */
-:root{--bg:#07080b;--surface:#0c0e13;--border:rgba(255,255,255,0.08);--cyan:#22d3ee;--text:#f8fafc;--muted:#94a3b8}
-html,body{background:#07080b!important;background-image:none!important;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-#starfield{opacity:0.22!important}
-nav{max-width:100%!important;margin:0!important;border-radius:0!important;background:rgba(7,8,11,0.88)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.07)!important;box-shadow:none!important;padding:0!important}
-nav .container,nav .nav-inner{max-width:1160px!important;height:68px!important;padding:0 24px!important}
-.nav-links{gap:18px!important}
-.nav-links a:not(.btn){background:transparent!important;box-shadow:none!important;padding:6px 4px!important;color:#94a3b8!important;font-size:.92rem;font-weight:500}
-.nav-links a:not(.btn):hover,.nav-links a:not(.btn).active{color:#ffffff!important}
-.btn{border-radius:999px!important;font-weight:600;box-shadow:none!important;transition:background .18s ease,opacity .18s ease!important}
-.btn:hover{transform:none!important;opacity:.92}
-.btn-primary{background:#22d3ee!important;color:#05080c!important;border:none!important}
-.btn-secondary{background:#12151d!important;color:#f1f5f9!important;border:1px solid rgba(255,255,255,0.1)!important}
-.card,.bento-half,.bento-tall,.bento-wide,.mod-card,.faq-item{background:#0c0e13!important;border:1px solid rgba(255,255,255,0.08)!important;border-radius:14px!important;box-shadow:none!important;backdrop-filter:none!important}
-.card:hover,.mod-card:hover{transform:none!important;border-color:rgba(255,255,255,0.18)!important;box-shadow:none!important}
-h1,h2,h3{letter-spacing:-0.03em!important;color:#ffffff!important}
+/* PRISM HYBRID THEME v8 — Wick Tactical x Double Counter SaaS */
+:root {
+  --bg: #090A0F !important;
+  --surface: #11131A !important;
+  --surface-hover: #161923 !important;
+  --border: #1E2230 !important;
+  --cyan: #2EE59D !important;
+  --emerald: #2EE59D !important;
+  --emerald-glow: rgba(46, 229, 157, 0.22) !important;
+  --text: #F8FAFC !important;
+  --muted: #94A3B8 !important;
+}
+
+html, body {
+  background-color: #090A0F !important;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(46, 229, 157, 0.10) 0%, transparent 55%),
+    linear-gradient(to right, rgba(30, 34, 48, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 34, 48, 0.32) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 48px 48px, 48px 48px !important;
+  color: #F8FAFC !important;
+}
+
+canvas, #starfield, #snow-canvas, .snow-container, .holiday-lights {
+  display: none !important;
+}
+
+header, nav, .navbar {
+  background: rgba(9, 10, 15, 0.85) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid #1E2230 !important;
+}
+
+.card, .f-card, .bot-card, .module-card, .command-card, .stat-card, .panel, .bento-card {
+  background: #11131A !important;
+  border: 1px solid #1E2230 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.card:hover, .f-card:hover, .bot-card:hover, .module-card:hover, .command-card:hover, .bento-card:hover {
+  background: #161923 !important;
+  border-color: rgba(46, 229, 157, 0.45) !important;
+  box-shadow: 0 10px 32px rgba(46, 229, 157, 0.16) !important;
+  transform: translateY(-2px);
+}
+
+.btn-primary, a.btn-primary, button.btn-primary {
+  background: linear-gradient(135deg, #2EE59D, #38BDF8) !important;
+  color: #090A0F !important;
+  font-weight: 700 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 20px rgba(46, 229, 157, 0.24) !important;
+  opacity: 1 !important;
+}
+
+.btn-secondary, a.btn-secondary, button.btn-secondary {
+  background: #11131A !important;
+  color: #F8FAFC !important;
+  border: 1px solid #1E2230 !important;
+  border-radius: 10px !important;
+}
+
+.btn-secondary:hover {
+  background: #161923 !important;
+  border-color: #2EE59D !important;
+}

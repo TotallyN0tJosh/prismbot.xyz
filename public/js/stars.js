@@ -32,7 +32,7 @@ if (canvas) {
       const alpha = 0.18 + ((Math.sin(s.phase) + 1) / 2) * 0.68;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = s.cyan ? `rgba(0, 240, 255, ${alpha})` : `rgba(226, 232, 240, ${alpha})`;
+      ctx.fillStyle = s.cyan ? `rgba(46, 229, 157, ${alpha})` : `rgba(226, 232, 240, ${alpha})`;
       ctx.fill();
     }
     requestAnimationFrame(draw);
