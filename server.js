@@ -200,72 +200,7 @@ if (!fs.existsSync(PULSE_FILE)) {
 const rp = () => JSON.parse(fs.readFileSync(PULSE_FILE, "utf8"));
 const wp = (d) => fs.writeFileSync(PULSE_FILE, JSON.stringify(d, null, 2));
 
-app.post("/api/pulse", express.json(), (req, res) => {
-  const { commands = 0, servers = 0, users = 0, premium = 0, event = "command" } = req.body || {};
-  const p = rp();
-  p.commandsRun = (p.commandsRun || 0) + (commands || 1);
-  if (servers) p.serversAdded = servers;
-  if (users) p.activeUsers = users;
-  if (premium) p.premiumServers = premium;
-  const base = p.activeUsers || 1;
-  const boost = event === "join" ? Math.max(5, Math.round(base * 0.18))
-              : event === "setup" ? Math.max(4, Math.round(base * 0.14))
-              : Math.max(2, Math.round(base * 0.08));
-  p.history = Array.isArray(p.history) ? p.history : [base];
-  p.history.push(base + boost);
-  if (p.history.length > 24) p.history = p.history.slice(-24);
-  wp(p);
-  res.json({ ok: true, pulse: p });
 
-const PULSE_FILE = path.join(DATA_DIR, "pulse.json");
-if (!fs.existsSync(PULSE_FILE)) {
-  fs.writeFileSync(PULSE_FILE, JSON.stringify({
-    commandsRun: 0,
-    serversAdded: 1,
-    activeUsers: 0,
-    premiumServers: 0,
-    history: [1, 1]
-  }, null, 2));
-}
-const rp = () => JSON.parse(fs.readFileSync(PULSE_FILE, "utf8"));
-const wp = (d) => fs.writeFileSync(PULSE_FILE, JSON.stringify(d, null, 2));
-
-app.post("/api/pulse", express.json(), (req, res) => {
-  const { commands = 0, servers = 0, users = 0, premium = 0, event = "command" } = req.body || {};
-  const p = rp();
-  p.commandsRun = (p.commandsRun || 0) + (commands || 1);
-  if (servers) p.serversAdded = servers;
-  if (users) p.activeUsers = users;
-  if (premium) p.premiumServers = premium;
-  const base = p.activeUsers || 1;
-  const boost = event === "join" ? Math.max(5, Math.round(base * 0.18))
-              : event === "setup" ? Math.max(4, Math.round(base * 0.14))
-              : Math.max(2, Math.round(base * 0.08));
-  p.history = Array.isArray(p.history) ? p.history : [base];
-  p.history.push(base + boost);
-  if (p.history.length > 24) p.history = p.history.slice(-24);
-  wp(p);
-  res.json({ ok: true, pulse: p });
-});
-
-app.get("/api/stats", (req, res) => {
-  const p = rp();
-  const vals = Object.values(botHeartbeats);
-  const liveServers = vals.length ? Math.max(...vals.map(v => v.guilds || 0)) : p.serversAdded;
-  const liveUsers = vals.length ? Math.max(...vals.map(v => v.users || 0)) : p.activeUsers;
-  const liveActive = vals.length ? Math.max(...vals.map(v => v.activeUsers || 0)) : liveUsers;
-  const hist = Array.isArray(p.history) && p.history.length >= 2 ? p.history : [Math.max(1, liveUsers || 1), Math.max(1, liveUsers || 1)];
-  res.json({
-    commandsRun: p.commandsRun || 0,
-    totalServers: liveServers || 1,
-    totalUsers: liveUsers || 0,
-    activeUsers: liveActive || liveUsers || 0,
-    totalPremium: p.premiumServers || 0,
-    history: hist
-  });
-});
-
-});
 
 app.get("/prism",(req,res)=>res.redirect("/bot.html?id=prism"));
 app.get("/prismapalooza",(req,res)=>res.redirect("/bot.html?id=prismapalooza"));
