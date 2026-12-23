@@ -26,4 +26,16 @@ document.addEventListener("DOMContentLoaded", () => {
       el.style.cssText += ";opacity:0.55 !important;cursor:not-allowed !important;pointer-events:none !important;filter:grayscale(35%);";
     }
   });
+
+  // Mark pricing tiers & checkout buttons as Coming Soon
+  document.querySelectorAll("a, button").forEach((el) => {
+    const t = el.textContent.trim().toLowerCase();
+    if (t.includes("choose monthly") || t.includes("choose yearly") || t.includes("choose lifetime")) {
+      el.textContent = "Coming Soon";
+      el.removeAttribute("href");
+      el.removeAttribute("onclick");
+      el.setAttribute("aria-disabled", "true");
+      el.style.cssText += ";opacity:0.55 !important;cursor:not-allowed !important;pointer-events:none !important;filter:grayscale(35%);";
+    }
+  });
 });
