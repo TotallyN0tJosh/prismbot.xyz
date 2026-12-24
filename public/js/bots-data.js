@@ -77,17 +77,82 @@ const PRISM_BOTS = {
           {
             "name": "/automod enable",
             "tier": "standard",
-            "desc": "Enable an automated chat filter rule."
+            "desc": "Enable AutoMod on the server."
+          },
+          {
+            "name": "/automod disable",
+            "tier": "standard",
+            "desc": "Disable AutoMod on the server."
           },
           {
             "name": "/automod list",
             "tier": "standard",
-            "desc": "View all active AutoMod filters."
+            "desc": "View all active AutoMod filters and status."
+          },
+          {
+            "name": "/automod toggle",
+            "tier": "standard",
+            "desc": "Enable or disable an AutoMod filter."
+          },
+          {
+            "name": "/automod toggle-extra",
+            "tier": "premium",
+            "desc": "Toggle extra Premium filters (Message Wall, Newlines, Ghost Mentions)."
+          },
+          {
+            "name": "/automod enableall",
+            "tier": "premium",
+            "desc": "Enable AutoMod and turn on ALL 27 filters at once."
+          },
+          {
+            "name": "/automod disableall",
+            "tier": "premium",
+            "desc": "Disable AutoMod and turn off all filters at once."
+          },
+          {
+            "name": "/automod badwords",
+            "tier": "premium",
+            "desc": "Manage custom blocked words and phrases."
+          },
+          {
+            "name": "/automod whitelist",
+            "tier": "premium",
+            "desc": "Allow specific website domains through the Links filter."
+          },
+          {
+            "name": "/automod gifrole",
+            "tier": "premium",
+            "desc": "Allow or remove roles that can send GIFs without triggering link filters."
+          },
+          {
+            "name": "/automod limits",
+            "tier": "premium",
+            "desc": "Customize capital letter, newline, and mention thresholds."
+          },
+          {
+            "name": "/automod message",
+            "tier": "premium",
+            "desc": "Customize the warning message for core filters."
+          },
+          {
+            "name": "/automod message-extra",
+            "tier": "premium",
+            "desc": "Customize the warning message for extra Premium filters."
+          },
+          {
+            "name": "/automod test",
+            "tier": "premium",
+            "desc": "Test a specific AutoMod filter rule."
           },
           {
             "name": "/testfilter",
-            "tier": "standard",
-            "desc": "Test text against your active AutoMod rules."
+            "tier": "premium",
+            "desc": "Test a message against Prism AutoMod live in chat."
+          },
+          {
+            "name": "/autoslowmode",
+            "tier": "premium",
+            "desc": "Automatically adjust channel slowmode based on chat speed."
           }
         ]
       },
