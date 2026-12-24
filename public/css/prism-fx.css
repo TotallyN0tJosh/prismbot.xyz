@@ -1,15 +1,15 @@
-/* NORTHSTAR DEVELOPMENT x PRISM SIGNATURE THEME — Gold, Cyan & Obsidian */
-:root{--bg:#040508!important;--surface:#0B0D13!important;--surface-hover:#11141E!important;--border:rgba(255,255,255,0.08)!important;--cyan:#38BDF8!important;--emerald:#FBBF24!important;--text:#F8FAFC!important;--muted:#94A3B8!important}
-html,body{background:#040508!important;background-image:radial-gradient(circle at 80% 16%,rgba(251,191,36,0.11) 0%,transparent 44%),radial-gradient(circle at 20% 80%,rgba(56,189,248,0.08) 0%,transparent 45%)!important;color:#F8FAFC!important;font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif!important}
-header,nav,.navbar{background:rgba(4,5,8,0.84)!important;backdrop-filter:blur(16px)!important;border-bottom:1px solid rgba(255,255,255,0.06)!important;padding:12px 0!important}
+/* PRISM SECURITY & AUTOMATION THEME — Wick x Circle x Double Counter Blend */
+:root{--bg:#05060A!important;--surface:#0B0E17!important;--surface-hover:#111625!important;--border:rgba(56,189,248,0.14)!important;--cyan:#38BDF8!important;--emerald:#8B5CF6!important;--text:#F8FAFC!important;--muted:#94A3B8!important}
+html,body{background:#05060A!important;background-image:radial-gradient(circle at 82% 14%,rgba(56,189,248,0.12) 0%,transparent 44%),radial-gradient(circle at 18% 82%,rgba(139,92,246,0.10) 0%,transparent 46%)!important;color:#F8FAFC!important;font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif!important}
+header,nav,.navbar{background:rgba(5,6,10,0.85)!important;backdrop-filter:blur(16px)!important;border-bottom:1px solid rgba(255,255,255,0.06)!important;padding:12px 0!important}
 header a,nav a,.navbar a{font-size:13px!important;font-weight:500!important;color:#94A3B8!important}
-header a:hover,nav a:hover,.navbar a:hover{color:#FBBF24!important}
+header a:hover,nav a:hover,.navbar a:hover{color:#38BDF8!important}
 .brand,.logo{font-size:15px!important;font-weight:800!important;color:#FFFFFF!important}
 header+div,header+section,main>div:first-child,main>section:first-child,.hero,.sec:first-of-type{background:transparent!important;border:none!important;box-shadow:none!important;max-width:1160px!important;margin:0 auto!important;padding:78px 24px 64px!important;overflow:visible!important}
 .hero h1,.sec:first-of-type h1{font-size:clamp(2.3rem,4.3vw,3.5rem)!important;font-weight:800!important;line-height:1.12!important;letter-spacing:-0.04em!important;max-width:740px!important;margin:12px 0 18px!important;color:#FFFFFF!important;height:auto!important;overflow:visible!important}
-.btn-primary,a.btn-primary,button.btn-primary{background:linear-gradient(135deg,#FBBF24,#F59E0B)!important;color:#040508!important;border-radius:10px!important;padding:11px 22px!important;font-size:13.5px!important;font-weight:800!important;border:none!important;box-shadow:0 4px 22px rgba(251,191,36,0.25)!important}
+.btn-primary,a.btn-primary,button.btn-primary{background:linear-gradient(135deg,#38BDF8,#6366F1)!important;color:#040508!important;border-radius:10px!important;padding:11px 22px!important;font-size:13.5px!important;font-weight:800!important;border:none!important;box-shadow:0 4px 22px rgba(56,189,248,0.25)!important}
 .btn-secondary,a.btn-secondary,button.btn-secondary{background:rgba(255,255,255,0.04)!important;border:1px solid rgba(255,255,255,0.1)!important;border-radius:10px!important;color:#F8FAFC!important;font-size:13.5px!important;font-weight:600!important;padding:11px 20px!important}
-.btn-secondary:hover{border-color:#FBBF24!important;color:#FBBF24!important}
+.btn-secondary:hover{border-color:#38BDF8!important;color:#38BDF8!important}
 main,section,footer{position:relative;z-index:1}
-.card,.f-card,.bot-card,.module-card,.command-card,.stat-card,.panel,.bento-card{background:rgba(11,13,19,0.74)!important;backdrop-filter:blur(12px)!important;border:1px solid rgba(255,255,255,0.08)!important;border-radius:14px!important;transition:all 0.2s ease!important}
-.card:hover,.f-card:hover,.bot-card:hover,.module-card:hover{background:#11141E!important;border-color:rgba(251,191,36,0.42)!important;box-shadow:0 8px 28px rgba(251,191,36,0.12)!important;transform:translateY(-2px)}
+.card,.f-card,.bot-card,.module-card,.command-card,.stat-card,.panel,.bento-card{background:rgba(11,14,23,0.78)!important;backdrop-filter:blur(12px)!important;border:1px solid rgba(255,255,255,0.08)!important;border-radius:14px!important;transition:all 0.2s ease!important}
+.card:hover,.f-card:hover,.bot-card:hover,.module-card:hover{background:#111625!important;border-color:rgba(56,189,248,0.42)!important;box-shadow:0 8px 28px rgba(56,189,248,0.12)!important;transform:translateY(-2px)}

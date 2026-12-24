@@ -10,13 +10,13 @@
 
   const pill = document.createElement("div");
   pill.id = "prism-scroll-pill";
-  pill.style.cssText = "position:fixed;right:22px;bottom:22px;z-index:50;background:rgba(11,13,19,0.88);backdrop-filter:blur(14px);border:1px solid rgba(251,191,36,0.35);border-radius:12px;padding:11px 15px;max-width:285px;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,0.5);";
+  pill.style.cssText = "position:fixed;right:22px;bottom:22px;z-index:50;background:rgba(11,13,19,0.88);backdrop-filter:blur(14px);border:1px solid rgba(139, 92, 246,0.35);border-radius:12px;padding:11px 15px;max-width:285px;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,0.5);";
   document.body.appendChild(pill);
 
   const stages = [
-    { tag: "NORTHSTAR PULSE • 14ms", text: "Shard telemetry healthy • Quarantine & AutoMod armed.", col: "#FBBF24", amp: 46 },
+    { tag: "NORTHSTAR PULSE • 14ms", text: "Shard telemetry healthy • Quarantine & AutoMod armed.", col: "#38BDF8", amp: 46 },
     { tag: "ROBLOX SYNC • /verify", text: "Live group rank verification & ER:LC shift management.", col: "#38BDF8", amp: 62 },
-    { tag: "ECONOMY • /expedition", text: "11 mini-games, daily streaks, auctions & crew banks.", col: "#FBBF24", amp: 54 },
+    { tag: "ECONOMY • /expedition", text: "11 mini-games, daily streaks, auctions & crew banks.", col: "#38BDF8", amp: 54 },
     { tag: "PRISM PREMIUM • CUSTOM", text: "Per-server bot profile, anti-nuke & visual rule builder.", col: "#38BDF8", amp: 70 }
   ];
 
@@ -41,7 +41,7 @@
     // Live 3D NorthStar Pulse Wave across lower-right horizon
     const baseY = h * 0.56;
     [
-      { col: "rgba(251,191,36,0.28)", w: 2, phase: 0, scale: 1 },
+      { col: "rgba(139, 92, 246,0.28)", w: 2, phase: 0, scale: 1 },
       { col: "rgba(56,189,248,0.22)", w: 1.4, phase: 1.4, scale: 0.72 }
     ].forEach(line => {
       ctx.strokeStyle = line.col;
