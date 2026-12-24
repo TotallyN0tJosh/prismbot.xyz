@@ -23,7 +23,8 @@
     .save-bar { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(130%); z-index: 999; width: min(760px, calc(100% - 32px)); background: rgba(11,13,20,0.95); backdrop-filter: blur(18px); border: 1px solid rgba(139,92,246,0.55); box-shadow: 0 14px 40px rgba(0,0,0,0.65); border-radius: 14px; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; transition: transform 0.25s ease; }
     .save-bar.show { transform: translateX(-50%) translateY(0); }
     @media (max-width: 880px) { .dash-split { grid-template-columns: 1fr; } }
-  </style>
+  #dashRoot button,#dashRoot a,#dashRoot input,#dashRoot select,#dashRoot [data-v],#dashRoot .sw{position:relative;z-index:10;pointer-events:auto!important;cursor:pointer}
+</style>
 </head>
 <body>
   <header class="navbar">
