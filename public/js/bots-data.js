@@ -96,62 +96,62 @@ const PRISM_BOTS = {
           },
           {
             "name": "/automod toggle-extra",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Toggle extra Premium filters."
           },
           {
             "name": "/automod enableall",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Turn on ALL filters at once."
           },
           {
             "name": "/automod disableall",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Turn off all filters at once."
           },
           {
             "name": "/automod badwords",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Manage blocked words."
           },
           {
             "name": "/automod whitelist",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Allow domains through Links filter."
           },
           {
             "name": "/automod gifrole",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Allow roles to send GIFs."
           },
           {
             "name": "/automod limits",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Customize filter trigger limits."
           },
           {
             "name": "/automod message",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Customize filter warning message."
           },
           {
             "name": "/automod message-extra",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Customize extra filter warning message."
           },
           {
             "name": "/automod test",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Test an AutoMod filter."
           },
           {
             "name": "/testfilter",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Test a message against Prism AutoMod."
           },
           {
             "name": "/autoslowmode",
-            "tier": "premium",
+            "tier": "standard",
             "desc": "Auto-adjust slowmode by chat speed."
           }
         ]
