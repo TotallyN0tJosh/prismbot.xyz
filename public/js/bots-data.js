@@ -281,6 +281,11 @@ const PRISM_BOTS = {
             "name": "/info",
             "tier": "standard",
             "desc": "View Prism status, invite, and website links."
+          },
+          {
+            "name": "/suggest",
+            "tier": "standard",
+            "desc": "Submit a suggestion to the server."
           }
         ]
       },
@@ -446,6 +451,50 @@ const PRISM_BOTS = {
           "Welcome & Leave Cards"
         ],
         "commands": []
+      },
+      {
+        "id": "starboard",
+        "name": "Starboard",
+        "tier": "standard",
+        "desc": "Highlight top-starred community messages in a dedicated starboard showcase channel.",
+        "toggles": [
+          "Star Threshold",
+          "Self-Star Block"
+        ],
+        "commands": [
+          {
+            "name": "/starboard setup",
+            "tier": "standard",
+            "desc": "Set the starboard channel and star threshold."
+          },
+          {
+            "name": "/starboard disable",
+            "tier": "standard",
+            "desc": "Disable starboard tracking."
+          }
+        ]
+      },
+      {
+        "id": "reaction-roles",
+        "name": "Reaction Roles",
+        "tier": "standard",
+        "desc": "Let members self-assign roles via clean button panels and reaction menus.",
+        "toggles": [
+          "Button Role Panels",
+          "Unique Role Mode"
+        ],
+        "commands": [
+          {
+            "name": "/reactionrole create",
+            "tier": "standard",
+            "desc": "Create a self-assignable role panel."
+          },
+          {
+            "name": "/reactionrole remove",
+            "tier": "standard",
+            "desc": "Remove a role button from a panel."
+          }
+        ]
       }
     ]
   },
