@@ -14,20 +14,45 @@
     localStorage.setItem("prism_cfg_" + g.id, JSON.stringify(draft)); saved = JSON.parse(JSON.stringify(draft)); syncBar(); draw();
   };
   async function pick(srv) {
-    g = srv; view = "overview"; chSearch = ""; let d = null;
+    if (!srv) return; g = srv; view = "overview"; chSearch = ""; let d = null;
     try { const r = await fetch("/api/guild/" + srv.id); const j = await r.json(); if (j && j.logs) d = j; } catch {}
     if (!d) try { d = JSON.parse(localStorage.getItem("prism_cfg_" + srv.id)); } catch {}
     try { const cr = await fetch("/api/guild/" + srv.id + "/channels"); chList = await cr.json(); } catch { chList = [{ name: "#mod-logs" }, { name: "#automod-logs" }]; }
     saved = Object.assign(def(), d || {}); saved.automod = Object.assign(def().automod, saved.automod || {}); saved.automod.filters = Object.assign(def().automod.filters, saved.automod.filters || {});
     draft = JSON.parse(JSON.stringify(saved)); syncBar(); draw();
   }
+  root.addEventListener("click", e => {
+    const el = e.target.closest("[data-id],[data-f],[data-b],[data-v],[data-c],[data-delform],#bk,#uidT,#mT,#newFormBtn,#newFormEmpty");
+    if (!el) return;
+    if (el.dataset.id) return pick(guilds.find(x => x.id === el.dataset.id));
+    if (el.dataset.f) { flt = el.dataset.f; return draw(); }
+    if (el.id === "bk") { g = null; bar.classList.remove("show"); return draw(); }
+    if (el.dataset.b) { bot = el.dataset.b; view = "overview"; return draw(); }
+    if (el.dataset.v) { view = el.dataset.v; chSearch = ""; return draw(); }
+    if (el.id === "uidT") { draft.logs.showUserId = !draft.logs.showUserId; syncBar(); return draw(); }
+    if (el.id === "mT") { draft.modules[view] = !(draft.modules[view] !== false); syncBar(); return draw(); }
+    if (el.dataset.c) { draft.commands[el.dataset.c] = !(draft.commands[el.dataset.c] !== false); syncBar(); return draw(); }
+    if (el.id === "newFormBtn" || el.id === "newFormEmpty") { const title = prompt("Form Title:"); if (!title) return; const channel = prompt("Response Log Channel:", "#applications") || "#applications"; draft.forms.push({ title, channel }); syncBar(); return draw(); }
+    if (el.dataset.delform !== undefined) { draft.forms.splice(Number(el.dataset.delform), 1); syncBar(); return draw(); }
+  });
+  root.addEventListener("input", e => {
+    const t = e.target;
+    if (t.id === "sq") { q = t.value; draw(); }
+    if (t.id === "fSearch") { formQ = t.value; draw(); }
+    if (t.id === "chFilter") { chSearch = t.value; draw(); }
+    if (t.dataset.lg) { draft.logs[t.dataset.lg] = t.value; syncBar(); }
+    if (t.id === "maxV") { draft.automod.maxViolations = t.value; syncBar(); }
+    if (t.id === "muteM") { draft.automod.muteMins = t.value; syncBar(); }
+  });
+  root.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "ml") { if (view === "automod") draft.logs.automod = t.value; else draft.logs.mod = t.value; syncBar(); draw(); }
+    if (t.dataset.flt) { draft.automod.filters[t.dataset.flt] = t.value; syncBar(); draw(); }
+  });
   function draw() {
     if (!g) {
       const list = guilds.filter(s => (!q || s.name.toLowerCase().includes(q.toLowerCase())) && (flt !== "owned" || s.owner) && (flt !== "admin" || s.admin || s.owner) && (flt !== "premium" || s.premium));
       root.innerHTML = `<div class="refract" style="padding:28px;"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;"><div><h1 style="font-size:2rem;margin:0;">Your Servers</h1><p style="color:#94A3B8;margin:4px 0 0;">Showing ${list.length} servers</p></div>${user?`<a href="/auth/logout" class="btn-secondary" style="padding:8px 14px;">Log Out (${user.username})</a>`:`<a href="/auth/discord" class="btn-primary" style="padding:9px 18px;">Login with Discord</a>`}</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0;"><input id="sq" class="d-inp" style="max-width:300px;margin:0;" placeholder="Search servers..." value="${q}" /><div style="display:flex;gap:8px;flex-wrap:wrap;">${[["all","All"],["owned","Owned"],["admin","Admin"],["premium","★ Premium"]].map(([k,l])=>`<button data-f="${k}" class="btn-secondary" style="padding:7px 14px;cursor:pointer;${flt===k?"border-color:#38BDF8!important;color:#38BDF8!important;font-weight:700;":""}">${l}</button>`).join("")}</div></div><div class="srv-grid">${list.map(s=>`<div class="refract" style="padding:20px;display:flex;flex-direction:column;gap:14px;"><div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#38BDF8,#8B5CF6);display:grid;place-items:center;font-weight:800;color:#040508;">${s.name.slice(0,2).toUpperCase()}</div><div><div style="font-weight:700;color:#FFF;">${s.name}</div><div style="font-size:0.76rem;color:#38BDF8;">Open Control Center</div></div></div><button data-id="${s.id}" class="btn-primary" style="width:100%;padding:9px;cursor:pointer;">Open Dashboard &rarr;</button></div>`).join("")}</div></div>`;
-      document.getElementById("sq").oninput = e => { q = e.target.value; draw(); };
-      root.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { flt = b.dataset.f; draw(); });
-      root.querySelectorAll("[data-id]").forEach(b => b.onclick = () => pick(guilds.find(x => x.id === b.dataset.id)));
       return;
     }
     const bData = (window.PRISM_BOTS && window.PRISM_BOTS[bot]) || { name: "Prism", modules: [] };
@@ -45,24 +70,7 @@
       const on = draft.modules[cur.id] !== false && !cur.comingSoon, isAuto = cur.id === "automod", filteredCh = chList.filter(c => !chSearch || c.name.toLowerCase().includes(chSearch.toLowerCase()));
       body = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;"><div><h2 style="margin:0;">${cur.name}</h2><p style="color:#94A3B8;margin:4px 0 0;">${cur.desc}</p></div>${cur.comingSoon?`<span style="color:#38BDF8;font-family:monospace;font-weight:700;">COMING SOON</span>`:`<button id="mT" class="btn-secondary" style="padding:8px 16px;font-weight:700;cursor:pointer;${on?"border-color:#F87171!important;color:#F87171!important;":"border-color:#2EE59D!important;color:#2EE59D!important;"}">${on?"Disable":"Enable"}</button>`}</div><div class="refract" style="padding:18px;margin-bottom:18px;"><div style="font-weight:700;color:#FFF;margin-bottom:12px;">Core Settings</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;"><div><label style="font-size:0.82rem;color:#CBD5E1;">${cur.name} Log Channel</label><input id="chFilter" class="d-inp" style="margin-bottom:6px;padding:7px 10px;font-size:0.82rem;" placeholder="Search channels..." value="${chSearch}" /><select id="ml" class="d-inp" style="margin:0;">${filteredCh.map(c=>`<option value="${c.name}" ${(isAuto?draft.logs.automod:draft.logs.mod)===c.name?"selected":""}>${c.name}</option>`).join("")}</select></div><div><label style="font-size:0.82rem;color:#CBD5E1;">Max Violations Threshold</label><input id="maxV" type="number" class="d-inp" value="${draft.automod.maxViolations}" /></div><div><label style="font-size:0.82rem;color:#CBD5E1;">Mute Length (minutes)</label><input id="muteM" type="number" class="d-inp" value="${draft.automod.muteMins}" /></div></div></div>${isAuto?`<h3 style="font-size:1.1rem;margin:0 0 12px;">Filters</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:22px;">${filterDefs.map(([fk,fl])=>{const val=draft.automod.filters[fk]||"Disabled",act=val!=="Disabled";return `<div class="refract" style="padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="color:#FFF;font-size:0.95rem;">${fl}</strong><span style="font-size:0.75rem;color:#94A3B8;background:rgba(255,255,255,0.05);padding:3px 9px;border-radius:7px;">&#9881; Settings</span></div><select data-flt="${fk}" class="d-inp" style="margin:0;font-weight:${act?"800":"500"};color:${act?"#38BDF8":"#94A3B8"};border-color:${act?"rgba(56,189,248,0.45)":"rgba(255,255,255,0.1)"};">${["Disabled","Delete","Warn Author","Delete & Warn Author"].map(o=>`<option value="${o}" ${val===o?"selected":""}>${o}</option>`).join("")}</select></div>`;}).join("")}</div>`:""}<h3 style="font-size:1rem;margin:0 0 12px;">Module Commands (${(cur.commands||[]).length})</h3>${(cur.commands||[]).map(c=>{const cOn=draft.commands[c.name]!==false;return `<div class="t-row"><div><strong style="color:#38BDF8;font-family:monospace;">${c.name}</strong><div style="font-size:0.83rem;color:#94A3B8;">${c.desc}</div></div><div data-c="${c.name}" class="sw ${cOn?"on":""}"></div></div>`;}).join("")}`;
     }
-    root.innerHTML = `<div class="dash-split">${sidebar}<section class="refract" style="padding:24px;">${body}</section></div>`;
-    document.getElementById("bk").onclick = () => { g = null; bar.classList.remove("show"); draw(); };
-    root.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { bot = b.dataset.b; view = "overview"; draw(); });
-    root.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; chSearch = ""; draw(); });
-    root.querySelectorAll("[data-lg]").forEach(i => i.oninput = e => { draft.logs[i.dataset.lg] = e.target.value; syncBar(); });
-    if (document.getElementById("uidT")) document.getElementById("uidT").onclick = () => { draft.logs.showUserId = !draft.logs.showUserId; syncBar(); draw(); };
-    if (document.getElementById("mT") && cur) document.getElementById("mT").onclick = () => { draft.modules[cur.id] = !(draft.modules[cur.id] !== false); syncBar(); draw(); };
-    if (document.getElementById("chFilter")) document.getElementById("chFilter").oninput = e => { chSearch = e.target.value; draw(); };
-    if (document.getElementById("ml") && cur) document.getElementById("ml").onchange = e => { if (cur.id === "automod") draft.logs.automod = e.target.value; else draft.logs.mod = e.target.value; syncBar(); draw(); };
-    if (document.getElementById("maxV")) document.getElementById("maxV").oninput = e => { draft.automod.maxViolations = e.target.value; syncBar(); };
-    if (document.getElementById("muteM")) document.getElementById("muteM").oninput = e => { draft.automod.muteMins = e.target.value; syncBar(); };
-    root.querySelectorAll("[data-flt]").forEach(sel => sel.onchange = e => { draft.automod.filters[sel.dataset.flt] = e.target.value; syncBar(); draw(); });
-    root.querySelectorAll("[data-c]").forEach(s => s.onclick = () => { draft.commands[s.dataset.c] = !(draft.commands[s.dataset.c] !== false); syncBar(); draw(); });
-    if (document.getElementById("fSearch")) document.getElementById("fSearch").oninput = e => { formQ = e.target.value; draw(); };
-    const addForm = () => { const title = prompt("Form Title (e.g., Staff Application):"); if (!title) return; const ch = prompt("Log Responses Channel:", "#applications") || "#applications"; draft.forms.push({ title, channel: ch }); syncBar(); draw(); };
-    if (document.getElementById("newFormBtn")) document.getElementById("newFormBtn").onclick = addForm;
-    if (document.getElementById("newFormEmpty")) document.getElementById("newFormEmpty").onclick = addForm;
-    root.querySelectorAll("[data-delform]").forEach(b => b.onclick = () => { draft.forms.splice(Number(b.dataset.delform), 1); syncBar(); draw(); });
+    root.innerHTML = `<div class="dash-split">${side}<section class="refract" style="padding:24px;">${body}</section></div>`;
   }
   (async () => {
     try { const r = await fetch("/api/me"), d = await r.json(); user = d.user || null; guilds = (d.guilds && d.guilds.length) ? d.guilds : demos; } catch { guilds = demos; }
