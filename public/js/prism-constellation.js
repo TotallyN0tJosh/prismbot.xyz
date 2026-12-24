@@ -1,112 +1,95 @@
 (() => {
-  if (document.getElementById("prism-3d-canvas")) return;
+  const old = document.getElementById("prism-3d-canvas");
+  if (old) old.remove();
   const c = document.createElement("canvas");
   c.id = "prism-3d-canvas";
   c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block!important;";
   document.body.prepend(c);
   const ctx = c.getContext("2d");
-  let w, h, mx = 0, my = 0, scrollY = 0;
+  let w, h, mx = 0, my = 0, scrollY = 0, t = 0;
   const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
   window.addEventListener("resize", resize); resize();
   window.addEventListener("mousemove", e => { mx = (e.clientX / w - 0.5) * 2; my = (e.clientY / h - 0.5) * 2; });
   window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
 
-  const nodes = Array.from({ length: 78 }, (_, i) => {
-    const phi = Math.acos(1 - 2 * (i + 0.5) / 78);
-    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-    const r = 130 + (i % 5) * 34;
-    return { x: r * Math.sin(phi) * Math.cos(theta), y: r * Math.sin(phi) * Math.sin(theta), z: r * Math.cos(phi), s: i % 7 === 0 ? 2.4 : 1.3 };
-  });
-
-  const events = [
-    { title: "Roblox Sync", sub: "group rank verified", color: "#38BDF8" },
-    { title: "Quarantine Shield", sub: "perimeter armed • 0ms", color: "#8B5CF6" },
-    { title: "AutoMod Mesh", sub: "raid filter active", color: "#38BDF8" },
-    { title: "Prismapalooza", sub: "economy ledger synced", color: "#A78BFA" }
+  const prisms = [
+    { x: 0.76, y: 0.36, size: 115, speed: 0.004, phase: 0, main: true },
+    { x: 0.86, y: 0.68, size: 54, speed: -0.006, phase: 1.8, main: false },
+    { x: 0.62, y: 0.74, size: 42, speed: 0.005, phase: 3.4, main: false },
+    { x: 0.90, y: 0.20, size: 36, speed: -0.007, phase: 4.9, main: false }
   ];
-  let activePing = { idx: 0, ev: 0, alpha: 0, dir: 1 };
-  setInterval(() => { activePing = { idx: Math.floor(Math.random() * 24), ev: (activePing.ev + 1) % events.length, alpha: 0.02, dir: 1 }; }, 4200);
-  let t = 0;
-  function draw() {
-    t += 0.0035;
-    ctx.clearRect(0, 0, w, h);
-    const shift = Math.min(scrollY / 650, 1);
-    const cx = w * (0.72 - shift * 0.22) + mx * 18;
-    const cy = h * (0.44 + shift * 0.06) + my * 14;
-    const rotY = t + mx * 0.25;
-    const rotX = t * 0.4 + my * 0.18;
 
-    // Concentric radar rings & spokes
-    ctx.strokeStyle = "rgba(139,92,246,0.11)";
-    ctx.lineWidth = 1;
-    [95, 165, 245].forEach(rad => { ctx.beginPath(); ctx.arc(cx, cy, rad + shift * 35, 0, Math.PI * 2); ctx.stroke(); });
-
-    const spokes = ["roblox-sync", "shard-mesh", "quarantine", "economy"];
-    spokes.forEach((lbl, i) => {
-      const ang = (i * Math.PI / 2) + t * 0.5;
-      const ex = cx + Math.cos(ang) * 290, ey = cy + Math.sin(ang) * 290;
-      ctx.strokeStyle = "rgba(56,189,248,0.09)";
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
-      ctx.fillStyle = "rgba(148,163,184,0.32)";
-      ctx.font = "10px monospace";
-      ctx.fillText(lbl, cx + Math.cos(ang) * 145 + 6, cy + Math.sin(ang) * 145 - 4);
+  function drawPrism(px, py, r, ang, isMain) {
+    const pts = [0, 1, 2].map(i => {
+      const a = ang + (i * Math.PI * 2) / 3;
+      return { x: px + Math.cos(a) * r, y: py + Math.sin(a) * r * 0.92 };
     });
+    const inner = pts.map(p => ({ x: px + (p.x - px) * 0.52, y: py + (p.y - py) * 0.52 }));
 
-    // Core NorthStar hub
-    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 36);
-    grad.addColorStop(0, "rgba(56,189,248,0.55)");
-    grad.addColorStop(0.5, "rgba(139,92,246,0.18)");
-    grad.addColorStop(1, "transparent");
-    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(cx, cy, 36, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+    if (isMain) {
+      // Soft incoming light beam
+      const inGrad = ctx.createLinearGradient(px - r * 2.4, py - r * 0.6, px, py);
+      inGrad.addColorStop(0, "transparent");
+      inGrad.addColorStop(1, "rgba(248,250,252,0.12)");
+      ctx.fillStyle = inGrad;
+      ctx.beginPath();
+      ctx.moveTo(px - r * 2.4, py - r * 0.65);
+      ctx.lineTo(px, py - 6);
+      ctx.lineTo(px, py + 6);
+      ctx.lineTo(px - r * 2.4, py - r * 0.48);
+      ctx.closePath();
+      ctx.fill();
 
-    // Project 3D nodes
-    const proj = nodes.map(n => {
-      const x1 = n.x * Math.cos(rotY) - n.z * Math.sin(rotY);
-      const z1 = n.z * Math.cos(rotY) + n.x * Math.sin(rotY);
-      const y2 = n.y * Math.cos(rotX) - z1 * Math.sin(rotX);
-      const z2 = z1 * Math.cos(rotX) + n.y * Math.sin(rotX);
-      const scale = 520 / (520 + z2);
-      return { x: cx + x1 * scale, y: cy + y2 * scale, z: z2, s: n.s * scale };
-    });
-
-    // Connect nearby nodes
-    for (let i = 0; i < proj.length; i++) {
-      for (let j = i + 1; j < proj.length; j++) {
-        const dx = proj[i].x - proj[j].x, dy = proj[i].y - proj[j].y;
-        const d = Math.hypot(dx, dy);
-        if (d < 88) {
-          ctx.strokeStyle = `rgba(139,92,246,${(1 - d / 88) * 0.22})`;
-          ctx.lineWidth = 0.8;
-          ctx.beginPath(); ctx.moveTo(proj[i].x, proj[i].y); ctx.lineTo(proj[j].x, proj[j].y); ctx.stroke();
-        }
-      }
+      // Dispersed prismatic spectrum fan
+      const bands = ["rgba(56,189,248,0.11)", "rgba(139,92,246,0.11)", "rgba(46,229,157,0.08)"];
+      bands.forEach((col, idx) => {
+        const spread = (idx - 1) * 44;
+        const outGrad = ctx.createLinearGradient(px, py, px + r * 3.2, py + spread * 2.2);
+        outGrad.addColorStop(0, col);
+        outGrad.addColorStop(1, "transparent");
+        ctx.fillStyle = outGrad;
+        ctx.beginPath();
+        ctx.moveTo(px, py - 8);
+        ctx.lineTo(px + r * 3.2, py + spread * 2.2 - 34);
+        ctx.lineTo(px + r * 3.2, py + spread * 2.2 + 34);
+        ctx.lineTo(px, py + 8);
+        ctx.closePath();
+        ctx.fill();
+      });
     }
 
-    proj.forEach((p, idx) => {
-      ctx.fillStyle = idx % 4 === 0 ? "rgba(56,189,248,0.75)" : "rgba(248,250,252,0.45)";
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill();
-    });
+    // Outer & inner 3D glass facet edges
+    ctx.strokeStyle = isMain ? "rgba(56,189,248,0.34)" : "rgba(139,92,246,0.22)";
+    ctx.lineWidth = isMain ? 1.4 : 1;
+    ctx.beginPath();
+    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    ctx.closePath();
+    ctx.stroke();
 
-    // Live telemetry ping
-    if (activePing.alpha > 0) {
-      activePing.alpha += activePing.dir * 0.015;
-      if (activePing.alpha >= 1) activePing.dir = -0.6;
-      if (activePing.alpha <= 0) activePing.alpha = 0;
-      const p = proj[activePing.idx];
-      const ev = events[activePing.ev];
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, activePing.alpha));
-      ctx.strokeStyle = ev.color; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p.x, p.y); ctx.stroke();
-      ctx.fillStyle = ev.color; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.font = "600 11px monospace"; ctx.fillStyle = ev.color;
-      ctx.fillText(ev.title, p.x + 10, p.y - 4);
-      ctx.font = "10px monospace"; ctx.fillStyle = "#94A3B8";
-      ctx.fillText(ev.sub, p.x + 10, p.y + 10);
-      ctx.restore();
-    }
-    requestAnimationFrame(draw);
+    ctx.strokeStyle = "rgba(139,92,246,0.24)";
+    ctx.beginPath();
+    inner.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    ctx.closePath();
+    ctx.stroke();
+
+    pts.forEach((p, i) => {
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(inner[i].x, inner[i].y);
+      ctx.stroke();
+    });
   }
-  draw();
+
+  function loop() {
+    t += 1;
+    ctx.clearRect(0, 0, w, h);
+    const shift = Math.min(scrollY / 800, 1);
+    prisms.forEach(p => {
+      const px = w * p.x + mx * (p.main ? 22 : 12) - shift * 40;
+      const py = h * p.y + my * (p.main ? 16 : 9) + Math.sin(t * 0.015 + p.phase) * 10;
+      drawPrism(px, py, p.size, t * p.speed + p.phase, p.main);
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
 })();
