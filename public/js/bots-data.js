@@ -357,6 +357,30 @@ const PRISM_BOTS = {
           "Auto-Responders"
         ],
         "commands": []
+      },
+      {
+        "id": "free-tags-welcome",
+        "comingSoon": true,
+        "name": "Custom Server Tags & Welcome Cards",
+        "tier": "standard",
+        "desc": "Create custom FAQ tags, quick-reply commands, and clean member welcome cards for free.",
+        "toggles": [
+          "Custom FAQ Tags",
+          "Welcome & Leave Cards"
+        ],
+        "commands": []
+      },
+      {
+        "id": "free-tags-welcome",
+        "comingSoon": true,
+        "name": "Custom Server Tags & Welcome Cards",
+        "tier": "standard",
+        "desc": "Create custom FAQ tags, quick-reply commands, and clean member welcome cards for free.",
+        "toggles": [
+          "Custom FAQ Tags",
+          "Welcome & Leave Cards"
+        ],
+        "commands": []
       }
     ]
   },
@@ -536,6 +560,30 @@ const PRISM_BOTS = {
         "toggles": [
           "Crew Treasury",
           "Server Stocks"
+        ],
+        "commands": []
+      },
+      {
+        "id": "daily-quests-streaks",
+        "comingSoon": true,
+        "name": "Daily Quests & Streak Rewards",
+        "tier": "standard",
+        "desc": "Complete rotating daily economy challenges to build streak multipliers and unlock reward chests.",
+        "toggles": [
+          "Daily Quest Board",
+          "Streak Multipliers"
+        ],
+        "commands": []
+      },
+      {
+        "id": "daily-quests-streaks",
+        "comingSoon": true,
+        "name": "Daily Quests & Streak Rewards",
+        "tier": "standard",
+        "desc": "Complete rotating daily economy challenges to build streak multipliers and unlock reward chests.",
+        "toggles": [
+          "Daily Quest Board",
+          "Streak Multipliers"
         ],
         "commands": []
       }
