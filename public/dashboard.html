@@ -1,3 +1,70 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"/><meta http-equiv="refresh" content="0;url=/"/><script>location.replace("/");</script></head><body><script src="/js/testing-banner.js?v=3"></script>
-<script src="/js/prism-constellation.js?v=1"></script>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prism Control Center — Interactive Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/prism-fx.css?v=12" />
+  <style>
+    @keyframes prismPulse { 0%,100% { filter: drop-shadow(0 0 8px rgba(56,189,248,0.5)); } 50% { filter: drop-shadow(0 0 16px rgba(139,92,246,0.85)); } }
+    .prism-emblem { animation: prismPulse 4s ease-in-out infinite; }
+    .refract-border { position: relative; background: rgba(11,13,20,0.78); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; }
+    .refract-border::before { content: ""; position: absolute; inset: -1px; border-radius: 16px; padding: 1px; background: linear-gradient(125deg, rgba(56,189,248,0.45), rgba(139,92,246,0.35), rgba(46,229,157,0.25), transparent 65%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    .dash-shell { max-width: 1260px; margin: 28px auto 72px; padding: 0 24px; display: grid; grid-template-columns: 270px 1fr; gap: 24px; position: relative; z-index: 2; }
+    #dSide { padding: 18px; align-self: start; }
+    #dMain { padding: 26px; min-height: 540px; }
+    .t-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; margin-bottom: 10px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; }
+    .sw { width: 44px; height: 24px; border-radius: 999px; background: #1E2230; border: 1px solid rgba(255,255,255,0.12); position: relative; cursor: pointer; transition: 0.2s; flex-shrink: 0; }
+    .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #94A3B8; transition: 0.2s; }
+    .sw.on { background: linear-gradient(135deg, #38BDF8, #8B5CF6); border-color: transparent; }
+    .sw.on::after { transform: translateX(20px); background: #FFFFFF; }
+    @media (max-width: 880px) { .dash-shell { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div style="max-width:1260px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
+      <a href="/" class="brand" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+        <svg class="prism-emblem" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,2 22,20 2,20" stroke="url(#pg)" stroke-width="2.2" fill="rgba(139,92,246,0.15)"/>
+          <line x1="12" y1="2" x2="12" y2="20" stroke="#38BDF8" stroke-width="1.4" opacity="0.7"/>
+          <defs><linearGradient id="pg" x1="2" y1="2" x2="22" y2="20"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+        </svg>
+        <span>prismbot<span style="color:#38BDF8;">.xyz</span></span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:22px;">
+        <a href="/bots.html">Ecosystem</a>
+        <a href="/commands.html">Commands</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/status.html">Status</a>
+        <a href="/dashboard.html" style="color:#38BDF8!important;font-weight:700;">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <section style="max-width:1260px;margin:28px auto 0;padding:0 24px;position:relative;z-index:2;">
+    <div class="refract-border" style="padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+      <div>
+        <div style="font-family:monospace;font-size:0.74rem;color:#38BDF8;letter-spacing:0.08em;margin-bottom:4px;">NORTHSTAR CONTROL CENTER • INTERACTIVE SANDBOX</div>
+        <h1 style="font-size:1.45rem;margin:0;color:#FFF;">Server Configuration &amp; Module Preview</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-family:monospace;font-size:0.75rem;padding:5px 12px;border-radius:999px;background:rgba(56,189,248,0.12);color:#38BDF8;border:1px solid rgba(56,189,248,0.3);">STANDARD &amp; PREMIUM SANDBOX</span>
+        <span style="font-family:monospace;font-size:0.75rem;padding:5px 12px;border-radius:999px;background:rgba(139,92,246,0.14);color:#C4B5FD;border:1px solid rgba(139,92,246,0.35);">CUSTOM BOT PROFILE • COMING SOON</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="dash-shell">
+    <aside id="dSide" class="refract-border"></aside>
+    <section id="dMain" class="refract-border"></section>
+  </main>
+
+  <script src="/js/bots-data.js"></script>
+  <script src="/js/dash-app.js"></script>
+  <script src="/js/testing-banner.js?v=4"></script>
+  <script src="/js/prism-constellation.js?v=1"></script>
+</body>
+</html>
