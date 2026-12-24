@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   bar.style.cssText = [
     "background: linear-gradient(90deg, rgba(17,19,26,0.98), rgba(22,25,35,0.98))",
     "color: #F8FAFC",
-    "border-bottom: 1px solid rgba(46, 229, 157, 0.35)",
+    "border-bottom: 1px solid rgba(139,92,246, 0.35)",
     "padding: 10px 16px",
     "text-align: center",
     "font-size: 13.5px",
@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "letter-spacing: 0.01em"
   ].join(";");
 
-  bar.innerHTML = `<span style="color:#2EE59D;font-weight:700;margin-right:6px;">● ACTIVE TESTING:</span> Our systems are currently undergoing active testing. All features remain visible to preview, though new servers cannot be added at this time. Please read our <a href="/faq.html" style="color:#2EE59D;font-weight:700;text-decoration:underline;">FAQ</a> to understand why.`;
+  bar.innerHTML = `<span style="color:#38BDF8;font-weight:700;margin-right:6px;">● ACTIVE TESTING:</span> Our systems are currently undergoing active testing. All features remain visible to preview, though new servers cannot be added at this time. Please read our <a href="/faq.html" style="color:#38BDF8;font-weight:700;text-decoration:underline;">FAQ</a> to understand why.`;
   document.body.prepend(bar);
 
   document.querySelectorAll("a, button").forEach((el) => {

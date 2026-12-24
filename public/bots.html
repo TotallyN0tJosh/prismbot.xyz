@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Bots — prismbot.xyz</title>
   <link rel="stylesheet" href="/css/style.css" />
-<link rel="stylesheet" href="/css/prism-fx.css?v=9">
+<link rel="stylesheet" href="/css/prism-fx.css?v=11">
 </head>
 <body>
   <canvas id="starfield"></canvas>
@@ -47,15 +47,15 @@
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <img src="${bot.logo || "/assets/prism-logo.svg"}" alt="${bot.name}" style="width:46px;height:46px;border-radius:13px;object-fit:cover;border:1px solid rgba(46, 229, 157,0.35);background:#0c1320;" />
-              <span style="padding:4px 11px;border-radius:999px;font-size:0.76rem;font-weight:700;background:rgba(46, 229, 157,0.12);color:#2EE59D;border:1px solid rgba(46, 229, 157,0.3);">${bot.badgeText || "Prism Suite"}</span>
+              <img src="${bot.logo || "/assets/prism-logo.svg"}" alt="${bot.name}" style="width:46px;height:46px;border-radius:13px;object-fit:cover;border:1px solid rgba(139,92,246,0.35);background:#0c1320;" />
+              <span style="padding:4px 11px;border-radius:999px;font-size:0.76rem;font-weight:700;background:rgba(139,92,246,0.12);color:#38BDF8;border:1px solid rgba(139,92,246,0.3);">${bot.badgeText || "Prism Suite"}</span>
             </div>
             <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:0.78rem;font-weight:700;background:rgba(16,185,129,0.14);color:#34d399;border:1px solid rgba(16,185,129,0.35);"><span style="width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;"></span>Online</span>
           </div>
           <h3 style="margin:0 0 8px;font-size:1.3rem;">${bot.name}</h3>
           <p style="color:#94a3b8;font-size:0.95rem;margin:0;">${bot.shortDesc}</p>
         </div>
-        <a href="/${bot.id}" class="btn btn-primary" style="width:100%;text-align:center;background:linear-gradient(135deg,#38bdf8,#2EE59D);color:#030b10;font-weight:700;display:block;">View Bot</a>
+        <a href="/${bot.id}" class="btn btn-primary" style="width:100%;text-align:center;background:linear-gradient(135deg,#38bdf8,#38BDF8);color:#030b10;font-weight:700;display:block;">View Bot</a>
       </div>
     `).join("");
   </script>
