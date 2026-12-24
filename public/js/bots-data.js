@@ -131,12 +131,12 @@ const PRISM_BOTS = {
           },
           {
             "name": "/automod message",
-            "tier": "standard",
+            "tier": "premium",
             "desc": "Customize filter warning message."
           },
           {
             "name": "/automod message-extra",
-            "tier": "standard",
+            "tier": "premium",
             "desc": "Customize extra filter warning message."
           },
           {
@@ -151,7 +151,7 @@ const PRISM_BOTS = {
           },
           {
             "name": "/autoslowmode",
-            "tier": "standard",
+            "tier": "premium",
             "desc": "Auto-adjust slowmode by chat speed."
           }
         ]
