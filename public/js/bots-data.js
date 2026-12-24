@@ -324,41 +324,6 @@ const PRISM_BOTS = {
         ]
       },
       {
-        "id": "erlc",
-        "comingSoon": true,
-        "name": "ER:LC Private Server & Sessions",
-        "tier": "premium",
-        "desc": "PRC API live server control, sticky session status boards, and session start/boost/poll workflows.",
-        "toggles": [
-          "PRC API Live Player Sync",
-          "Sticky Live Session Board",
-          "Session Start/Boost/Poll Alerts",
-          "Remote Server Logs"
-        ],
-        "commands": [
-          {
-            "name": "/erlc setup",
-            "tier": "premium",
-            "desc": "Connect your ER:LC private server via PRC API."
-          },
-          {
-            "name": "/erlc players",
-            "tier": "standard",
-            "desc": "List players currently in your ER:LC server."
-          },
-          {
-            "name": "/sessionsetup",
-            "tier": "premium",
-            "desc": "Configure the sticky live session status embed."
-          },
-          {
-            "name": "/session",
-            "tier": "premium",
-            "desc": "Start, boost, remind, poll, or shut down a session."
-          }
-        ]
-      },
-      {
         "id": "forms_appeals",
         "name": "Advanced AutoMod, Anti-Nuke & Forms",
         "tier": "premium",
@@ -391,66 +356,6 @@ const PRISM_BOTS = {
             "desc": "Customize Prism's avatar, banner, and nickname per server."
           }
         ]
-      },
-      {
-        "id": "quarantine-shield",
-        "comingSoon": true,
-        "name": "Quarantine & Threat Isolation",
-        "tier": "standard",
-        "desc": "Isolate flagged users and strip dangerous roles automatically.",
-        "toggles": [
-          "Auto-Role Strip",
-          "Quarantine Lock"
-        ],
-        "commands": []
-      },
-      {
-        "id": "escalation-rules",
-        "comingSoon": true,
-        "name": "Visual Escalation & Auto-Punish",
-        "tier": "premium",
-        "desc": "Automate warning thresholds, member reports, and adaptive slowmode.",
-        "toggles": [
-          "Point Thresholds",
-          "Member Reports"
-        ],
-        "commands": []
-      },
-      {
-        "id": "custom-profile-tags",
-        "comingSoon": true,
-        "name": "Custom Bot Profile & Auto-Responders",
-        "tier": "premium",
-        "desc": "Edit Prism avatar, banner, nickname, and custom tag commands per server.",
-        "toggles": [
-          "Custom Avatar & Banner",
-          "Auto-Responders"
-        ],
-        "commands": []
-      },
-      {
-        "id": "free-tags-welcome",
-        "comingSoon": true,
-        "name": "Custom Server Tags & Welcome Cards",
-        "tier": "standard",
-        "desc": "Create custom FAQ tags, quick-reply commands, and clean member welcome cards for free.",
-        "toggles": [
-          "Custom FAQ Tags",
-          "Welcome & Leave Cards"
-        ],
-        "commands": []
-      },
-      {
-        "id": "free-tags-welcome",
-        "comingSoon": true,
-        "name": "Custom Server Tags & Welcome Cards",
-        "tier": "standard",
-        "desc": "Create custom FAQ tags, quick-reply commands, and clean member welcome cards for free.",
-        "toggles": [
-          "Custom FAQ Tags",
-          "Welcome & Leave Cards"
-        ],
-        "commands": []
       },
       {
         "id": "starboard",
@@ -652,54 +557,6 @@ const PRISM_BOTS = {
             "desc": "Configure a reward counting channel."
           }
         ]
-      },
-      {
-        "id": "auction-trading",
-        "comingSoon": true,
-        "name": "Auction House & Safe Trading",
-        "tier": "standard",
-        "desc": "List rare items and pet gear for live server bidding or peer-to-peer trades.",
-        "toggles": [
-          "Live Auctions",
-          "Safe Trade"
-        ],
-        "commands": []
-      },
-      {
-        "id": "guilds-stock-market",
-        "comingSoon": true,
-        "name": "Guilds, Crews & Stock Market",
-        "tier": "premium",
-        "desc": "Form server crews with shared treasuries, dynamic stocks, and economy audit logs.",
-        "toggles": [
-          "Crew Treasury",
-          "Server Stocks"
-        ],
-        "commands": []
-      },
-      {
-        "id": "daily-quests-streaks",
-        "comingSoon": true,
-        "name": "Daily Quests & Streak Rewards",
-        "tier": "standard",
-        "desc": "Complete rotating daily economy challenges to build streak multipliers and unlock reward chests.",
-        "toggles": [
-          "Daily Quest Board",
-          "Streak Multipliers"
-        ],
-        "commands": []
-      },
-      {
-        "id": "daily-quests-streaks",
-        "comingSoon": true,
-        "name": "Daily Quests & Streak Rewards",
-        "tier": "standard",
-        "desc": "Complete rotating daily economy challenges to build streak multipliers and unlock reward chests.",
-        "toggles": [
-          "Daily Quest Board",
-          "Streak Multipliers"
-        ],
-        "commands": []
       }
     ]
   }
