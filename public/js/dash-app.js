@@ -1,2 +1,108 @@
-const qp=new URLSearchParams(location.search);let botId=PRISM_BOTS[qp.get("bot")]?qp.get("bot"):"prism",view=qp.get("mod")||"overview",q="";let cfg=JSON.parse(localStorage.getItem("prism_dash_cfg")||"{}");function saveCfg(){localStorage.setItem("prism_dash_cfg",JSON.stringify(cfg))}function isOn(k,def=true){return cfg[k]===undefined?def:!!cfg[k]}function tog(k,def=true){cfg[k]=!isOn(k,def);saveCfg();render()}function setView(v,b){if(b)botId=b;view=v;history.replaceState(null,"","?bot="+botId+(v!=="overview"?"&mod="+v:""));render()}function renderSide(){const bot=PRISM_BOTS[botId];document.getElementById("dSide").innerHTML="<div style=\"display:flex;gap:6px;margin-bottom:10px\"><button class=\"d-item "+(botId==="prism"?"active":"")+"\" style=\"justify-content:center\" onclick=\"setView('overview','prism')\">Prism</button><button class=\"d-item "+(botId==="prismapalooza"?"active":"")+"\" style=\"justify-content:center\" onclick=\"setView('overview','prismapalooza')\">Economy</button></div><div class=\"d-lbl\">General</div><button class=\"d-item "+(view==="overview"?"active":"")+"\" onclick=\"setView('overview')\">Overview</button><button class=\"d-item "+(view==="commands"?"active":"")+"\" onclick=\"setView('commands')\">Command Settings</button><div class=\"d-lbl\">"+bot.name+" Modules</div>"+bot.modules.filter(m=>!m.comingSoon).map(m=>"<button class=\"d-item "+(view===m.id?"active":"")+"\" onclick=\"setView('"+m.id+"')\"><span>"+m.name+"</span>"+(m.tier==="premium"?"<span style=\"color:#fbbf24;font-size:.72rem\">&#9733;</span>":"")+"</button>").join("")}
-function render(){renderSide();const bot=PRISM_BOTS[botId],main=document.getElementById("dMain");const activeMods=bot.modules.filter(m=>!m.comingSoon);if(view==="overview"){const score=Math.min(100,68+Object.values(cfg).filter(Boolean).length*4);main.innerHTML="<div style=\"display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px\"><div><h1 style=\"margin:0;font-size:1.85rem\">"+bot.name+" Control Panel</h1><p style=\"margin:6px 0 0;color:#94a3b8\">Configure modules, toggle individual commands, and manage server settings.</p></div><button class=\"btn btn-primary\" style=\"padding:10px 20px\" onclick=\"alert('Settings saved! Run /setup in Discord to sync.')\">Save Configuration</button></div><div class=\"d-grid\"><div class=\"card\" style=\"padding:24px;display:flex;align-items:center;gap:22px\"><div style=\"width:84px;height:84px;border-radius:50%;border:5px solid #38BDF8;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0\"><strong style=\"font-size:1.45rem;color:#fff\">"+score+"</strong><span style=\"font-size:.7rem;color:#64748b\">of 100</span></div><div><h3 style=\"margin:0 0 6px;font-size:1.1rem\">Security &amp; Setup Score</h3><p style=\"margin:0;color:#94a3b8;font-size:.88rem\">Enable AutoMod, Logging, and Raid gates in the left menu to reach 100.</p></div></div><div class=\"card\" style=\"padding:24px\"><h3 style=\"margin:0 0 6px;font-size:1.1rem\">Active Modules ("+activeMods.length+")</h3><p style=\"margin:0 0 14px;color:#94a3b8;font-size:.88rem\">Click any module below to customize toggles and slash commands.</p><div style=\"display:flex;flex-wrap:wrap;gap:8px\">"+activeMods.map(m=>"<button class=\"btn btn-secondary\" style=\"padding:7px 13px;font-size:.82rem\" onclick=\"setView('"+m.id+"')\">"+m.name+"</button>").join("")+"</div></div></div>"}else if(view==="commands"){const all=activeMods.flatMap(m=>m.commands.map(c=>({...c,mod:m.name}))).filter(c=>!q||c.name.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q));main.innerHTML="<h1 style=\"margin:0 0 6px;font-size:1.75rem\">Command Settings</h1><p style=\"margin:0 0 18px;color:#94a3b8\">Enable or disable individual commands for "+bot.name+".</p><input type=\"search\" placeholder=\"Search commands...\" value=\""+q+"\" oninput=\"q=this.value.toLowerCase();render()\" style=\"width:100%;max-width:420px;padding:10px 14px;margin-bottom:18px\"/>"+all.map(c=>"<div class=\"t-row\"><div><strong style=\"color:#38BDF8;font-family:monospace\">"+c.name+"</strong> <span style=\"font-size:.76rem;color:#64748b\">("+c.mod+")</span><div style=\"color:#94a3b8;font-size:.86rem;margin-top:2px\">"+c.desc+"</div></div><button class=\"sw "+(isOn("cmd_"+c.name)?"on":"")+"\" onclick=\"tog('cmd_"+c.name+"')\"></button></div>").join("")}else{const mod=activeMods.find(m=>m.id===view)||activeMods[0];main.innerHTML="<div style=\"display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px\"><div><div style=\"display:flex;align-items:center;gap:10px\"><h1 style=\"margin:0;font-size:1.75rem\">"+mod.name+"</h1>"+(mod.tier==="premium"?"<span style=\"color:#fbbf24;font-size:.82rem;font-weight:700\">&#9733; Premium</span>":"")+"</div><p style=\"margin:6px 0 0;color:#94a3b8\">"+mod.desc+"</p></div><button class=\"sw "+(isOn("mod_"+mod.id)?"on":"")+"\" onclick=\"tog('mod_"+mod.id+"')\"></button></div><h3 style=\"font-size:1rem;margin:0 0 12px\">Module Feature Toggles</h3>"+(mod.toggles||[]).map((t,i)=>"<div class=\"t-row\"><span>"+t+"</span><button class=\"sw "+(isOn(mod.id+"_t"+i)?"on":"")+"\" onclick=\"tog('"+mod.id+"_t"+i+"')\"></button></div>").join("")+"<h3 style=\"font-size:1rem;margin:24px 0 12px\">Module Commands ("+mod.commands.length+")</h3>"+mod.commands.map(c=>"<div class=\"t-row\"><div><strong style=\"color:#38BDF8;font-family:monospace\">"+c.name+"</strong><div style=\"color:#94a3b8;font-size:.86rem;margin-top:2px\">"+c.desc+"</div></div><button class=\"sw "+(isOn("cmd_"+c.name)?"on":"")+"\" onclick=\"tog('cmd_"+c.name+"')\"></button></div>").join("")}}render();
+(() => {
+  const root = document.getElementById("dashRoot");
+  const saveBar = document.getElementById("saveBar");
+  let user = null, guilds = [], activeGuild = null, activeBot = "prism", activeView = "overview";
+  let savedCfg = {}, draftCfg = {}, search = "", filter = "all";
+
+  const demoGuilds = [
+    { id: "demo-hq", name: "NorthStar Community HQ", installed: true, demo: true, premium: true },
+    { id: "demo-rp", name: "Metro State Roleplay | ER:LC", installed: true, demo: true, premium: false }
+  ];
+
+  const defaultCfg = () => ({
+    prefix: "!",
+    logs: { mod: "#mod-logs", purge: "#message-logs", automod: "#automod-logs", security: "#security-logs", economy: "#economy-logs", showUserId: true },
+    modules: {},
+    commands: {},
+    filters: { antiSpam: "Delete & Warn", inviteLinks: "Delete & Warn", badWords: "Delete", caps: "Disabled", maxViolations: "5" }
+  });
+
+  const markDirty = () => {
+    const dirty = JSON.stringify(draftCfg) !== JSON.stringify(savedCfg);
+    saveBar.classList.toggle("show", dirty);
+  };
+
+  document.getElementById("discardBtn").onclick = () => {
+    draftCfg = JSON.parse(JSON.stringify(savedCfg));
+    markDirty();
+    render();
+  };
+
+  document.getElementById("applyBtn").onclick = async () => {
+    const btn = document.getElementById("applyBtn");
+    btn.textContent = "Syncing...";
+    try {
+      await fetch(`/api/guild/${activeGuild.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(draftCfg)
+      });
+    } catch {}
+    localStorage.setItem("prism_cfg_" + activeGuild.id, JSON.stringify(draftCfg));
+    savedCfg = JSON.parse(JSON.stringify(draftCfg));
+    btn.textContent = "Apply & Sync";
+    markDirty();
+    render();
+  };
+
+  async function init() {
+    try {
+      const r = await fetch("/api/me");
+      const d = await r.json();
+      user = d.user || null;
+      guilds = (d.guilds && d.guilds.length) ? d.guilds : demoGuilds;
+    } catch {
+      guilds = demoGuilds;
+    }
+    render();
+  }
+
+  async function selectGuild(g) {
+    activeGuild = g;
+    activeView = "overview";
+    let loaded = null;
+    try {
+      const r = await fetch(`/api/guild/${g.id}`);
+      const d = await r.json();
+      if (d && (d.logs || d.modules)) loaded = d;
+    } catch {}
+    if (!loaded) {
+      const local = localStorage.getItem("prism_cfg_" + g.id);
+      if (local) loaded = JSON.parse(local);
+    }
+    savedCfg = Object.assign(defaultCfg(), loaded || {});
+    draftCfg = JSON.parse(JSON.stringify(savedCfg));
+    markDirty();
+    render();
+  }
+          ${curMod.comingSoon ? `<span style="font-family:monospace;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38BDF8;font-size:0.78rem;">COMING SOON</span>` : `<div id="modToggle" class="sw ${mOn?"on":""}"></div>`}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px;">
+          <div><label style="font-size:0.82rem;font-weight:600;color:#CBD5E1;">Module Audit Log Channel</label><input id="modLogInp" class="d-inp" value="${draftCfg.logs.mod||"#mod-logs"}" /></div>
+          <div><label style="font-size:0.82rem;font-weight:600;color:#CBD5E1;">Default Violation Action</label><select id="actSel" class="d-inp">${["Delete & Warn","Mute 10m","Quarantine User","Disabled"].map(o=>`<option ${draftCfg.filters.antiSpam===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        </div>
+        <h3 style="font-size:1rem;margin:0 0 12px;">Module Commands (${(curMod.commands||[]).length})</h3>
+        ${(curMod.commands||[]).length ? curMod.commands.map(c => {
+          const cOn = draftCfg.commands[c.name] !== false;
+          return `<div class="t-row"><div><div style="font-family:monospace;font-weight:700;color:#38BDF8;">${c.name}</div><div style="font-size:0.84rem;color:#94A3B8;">${c.desc}</div></div><div data-cmd="${c.name}" class="sw ${cOn?"on":""}"></div></div>`;
+        }).join("") : `<p style="color:#94A3B8;font-size:0.88rem;">Commands for this upcoming module will appear here upon release.</p>`}`;
+    }
+    root.innerHTML = `<div class="dash-split">${sidebar}<section class="refract" style="padding:24px;">${mainHtml}</section></div>`;
+
+    document.getElementById("backSrvs").onclick = () => { activeGuild = null; saveBar.classList.remove("show"); render(); };
+    root.querySelectorAll("[data-bot]").forEach(b => b.onclick = () => { activeBot = b.dataset.bot; activeView = "overview"; render(); });
+    root.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { activeView = b.dataset.view; render(); });
+    root.querySelectorAll("[data-log]").forEach(inp => inp.oninput = e => { draftCfg.logs[inp.dataset.log] = e.target.value; markDirty(); });
+    const uidT = document.getElementById("uidToggle");
+    if (uidT) uidT.onclick = () => { draftCfg.logs.showUserId = !draftCfg.logs.showUserId; markDirty(); render(); };
+    const modT = document.getElementById("modToggle");
+    if (modT && curMod) modT.onclick = () => { draftCfg.modules[curMod.id] = !(draftCfg.modules[curMod.id] !== false); markDirty(); render(); };
+    const mlInp = document.getElementById("modLogInp");
+    if (mlInp) mlInp.oninput = e => { draftCfg.logs.mod = e.target.value; markDirty(); };
+    const actSel = document.getElementById("actSel");
+    if (actSel) actSel.onchange = e => { draftCfg.filters.antiSpam = e.target.value; markDirty(); };
+    root.querySelectorAll("[data-cmd]").forEach(sw => sw.onclick = () => { const k = sw.dataset.cmd; draftCfg.commands[k] = !(draftCfg.commands[k] !== false); markDirty(); render(); });
+  }
+
+  init();
+})();

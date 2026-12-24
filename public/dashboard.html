@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prism Control Center — Interactive Dashboard</title>
+  <title>Prism Control Center — Server Dashboard</title>
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/prism-fx.css?v=14" />
   <style>
     @keyframes prismPulse { 0%,100% { filter: drop-shadow(0 0 8px rgba(56,189,248,0.5)); } 50% { filter: drop-shadow(0 0 16px rgba(139,92,246,0.85)); } }
     .prism-emblem { animation: prismPulse 4s ease-in-out infinite; }
-    .refract-border { position: relative; background: rgba(11,13,20,0.78); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; }
-    .refract-border::before { content: ""; position: absolute; inset: -1px; border-radius: 16px; padding: 1px; background: linear-gradient(125deg, rgba(56,189,248,0.45), rgba(139,92,246,0.35), rgba(46,229,157,0.25), transparent 65%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
-    .dash-shell { max-width: 1260px; margin: 28px auto 72px; padding: 0 24px; display: grid; grid-template-columns: 270px 1fr; gap: 24px; position: relative; z-index: 2; }
-    #dSide { padding: 18px; align-self: start; }
-    #dMain { padding: 26px; min-height: 540px; }
-    .t-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; margin-bottom: 10px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; }
+    .refract { position: relative; background: rgba(11,13,20,0.82); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; }
+    .dash-wrap { max-width: 1260px; margin: 28px auto 110px; padding: 0 24px; position: relative; z-index: 2; }
+    .dash-split { display: grid; grid-template-columns: 265px 1fr; gap: 22px; align-items: start; }
+    .srv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-top: 20px; }
+    .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 18px; }
+    .t-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 10px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; }
     .sw { width: 44px; height: 24px; border-radius: 999px; background: #1E2230; border: 1px solid rgba(255,255,255,0.12); position: relative; cursor: pointer; transition: 0.2s; flex-shrink: 0; }
     .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #94A3B8; transition: 0.2s; }
     .sw.on { background: linear-gradient(135deg, #38BDF8, #8B5CF6); border-color: transparent; }
     .sw.on::after { transform: translateX(20px); background: #FFFFFF; }
-    @media (max-width: 880px) { .dash-shell { grid-template-columns: 1fr; } }
+    .d-inp { width: 100%; background: #07090F; border: 1px solid rgba(255,255,255,0.12); color: #F8FAFC; padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; margin-top: 6px; }
+    .save-bar { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(130%); z-index: 999; width: min(760px, calc(100% - 32px)); background: rgba(11,13,20,0.95); backdrop-filter: blur(18px); border: 1px solid rgba(139,92,246,0.55); box-shadow: 0 14px 40px rgba(0,0,0,0.65); border-radius: 14px; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; transition: transform 0.25s ease; }
+    .save-bar.show { transform: translateX(-50%) translateY(0); }
+    @media (max-width: 880px) { .dash-split { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -39,31 +42,26 @@
         <a href="/#pricing">Pricing</a>
         <a href="/faq.html">FAQ</a>
         <a href="/status.html">Status</a>
-        <a href="/dashboard.html" style="color:#38BDF8!important;font-weight:700;">Dashboard</a>
+        <a href="/dashboard" style="color:#38BDF8!important;font-weight:700;">Dashboard</a>
       </nav>
     </div>
   </header>
 
-  <section style="max-width:1260px;margin:28px auto 0;padding:0 24px;position:relative;z-index:2;">
-    <div class="refract-border" style="padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
-      <div>
-        <div style="font-family:monospace;font-size:0.74rem;color:#38BDF8;letter-spacing:0.08em;margin-bottom:4px;">NORTHSTAR CONTROL CENTER • INTERACTIVE SANDBOX</div>
-        <h1 style="font-size:1.45rem;margin:0;color:#FFF;">Server Configuration &amp; Module Preview</h1>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span style="font-family:monospace;font-size:0.75rem;padding:5px 12px;border-radius:999px;background:rgba(56,189,248,0.12);color:#38BDF8;border:1px solid rgba(56,189,248,0.3);">STANDARD &amp; PREMIUM SANDBOX</span>
-        <span style="font-family:monospace;font-size:0.75rem;padding:5px 12px;border-radius:999px;background:rgba(139,92,246,0.14);color:#C4B5FD;border:1px solid rgba(139,92,246,0.35);">CUSTOM BOT PROFILE • COMING SOON</span>
-      </div>
-    </div>
-  </section>
+  <main id="dashRoot" class="dash-wrap"></main>
 
-  <main class="dash-shell">
-    <aside id="dSide" class="refract-border"></aside>
-    <section id="dMain" class="refract-border"></section>
-  </main>
+  <div id="saveBar" class="save-bar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="width:9px;height:9px;border-radius:50%;background:#38BDF8;box-shadow:0 0 10px #38BDF8;"></span>
+      <span style="font-size:0.9rem;font-weight:600;color:#F8FAFC;">Pending configuration updates — Apply changes to sync with your server?</span>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button id="discardBtn" class="btn-secondary" style="padding:8px 14px;font-size:0.84rem;cursor:pointer;">Discard</button>
+      <button id="applyBtn" class="btn-primary" style="padding:8px 16px;font-size:0.84rem;cursor:pointer;">Apply &amp; Sync</button>
+    </div>
+  </div>
 
   <script src="/js/bots-data.js"></script>
-  <script src="/js/dash-app.js"></script>
+  <script src="/js/dash-app.js?v=2"></script>
   <script src="/js/testing-banner.js?v=4"></script>
   <script src="/js/prism-constellation.js?v=5"></script>
 </body>
