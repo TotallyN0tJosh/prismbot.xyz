@@ -1,84 +1,59 @@
 (() => {
   const old = document.getElementById("prism-3d-canvas"); if (old) old.remove();
-  const oldPill = document.getElementById("prism-scroll-pill"); if (oldPill) oldPill.remove();
   const c = document.createElement("canvas");
   c.id = "prism-3d-canvas";
   c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block!important;";
   document.body.prepend(c);
   const ctx = c.getContext("2d");
-  let w, h, mx = 0, my = 0, scrollY = 0, t = 0;
+  let w, h, mx = 0, my = 0, t = 0;
   const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
   window.addEventListener("resize", resize); resize();
   window.addEventListener("mousemove", e => { mx = (e.clientX / w - 0.5) * 2; my = (e.clientY / h - 0.5) * 2; });
-  window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
 
-  const nodes = Array.from({ length: 78 }, (_, i) => {
-    const phi = Math.acos(1 - 2 * (i + 0.5) / 78);
-    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-    const r = 130 + (i % 5) * 34;
-    return { x: r * Math.sin(phi) * Math.cos(theta), y: r * Math.sin(phi) * Math.sin(theta), z: r * Math.cos(phi), s: i % 7 === 0 ? 2.4 : 1.3 };
-  });
-
-  const events = [
-    { title: "Roblox Sync", sub: "group rank verified", color: "#38BDF8" },
-    { title: "Quarantine Shield", sub: "perimeter armed • 0ms", color: "#8B5CF6" },
-    { title: "28-Filter AutoMod", sub: "raid & phishing blocked", color: "#38BDF8" },
-    { title: "Module Audit Logs", sub: "!purge & cases routed", color: "#A78BFA" }
+  const satNodes = [
+    { label: "Moderation & Cases", ang: -2.4, dist: 195, col: "#38BDF8" },
+    { label: "28-Filter AutoMod", ang: -0.7, dist: 205, col: "#8B5CF6" },
+    { label: "Roblox Group Sync", ang: 0.7, dist: 200, col: "#2EE59D" },
+    { label: "Economy & Streaks", ang: 2.4, dist: 195, col: "#38BDF8" }
   ];
-  let activePing = { idx: 2, ev: 0, alpha: 0.02, dir: 1 };
-  setInterval(() => { activePing = { idx: Math.floor(Math.random() * 24), ev: (activePing.ev + 1) % events.length, alpha: 0.02, dir: 1 }; }, 3800);
 
   function draw() {
-    t += 0.0035;
+    t += 0.004;
     ctx.clearRect(0, 0, w, h);
-    const shift = Math.min(scrollY / 650, 1);
-    const cx = w * (0.72 - shift * 0.22) + mx * 18;
-    const cy = h * (0.44 + shift * 0.06) + my * 14;
-    const rotY = t + mx * 0.25, rotX = t * 0.4 + my * 0.18;
+    const cx = w * 0.5 + mx * 16;
+    const cy = h * 0.46 + my * 12;
+    const r = 64;
 
-    ctx.strokeStyle = "rgba(139,92,246,0.11)"; ctx.lineWidth = 1;
-    [95, 165, 245].forEach(rad => { ctx.beginPath(); ctx.arc(cx, cy, rad + shift * 35, 0, Math.PI * 2); ctx.stroke(); });
+    // Soft central glow
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 130);
+    g.addColorStop(0, "rgba(56,189,248,0.10)"); g.addColorStop(0.6, "rgba(139,92,246,0.05)"); g.addColorStop(1, "transparent");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 130, 0, Math.PI * 2); ctx.fill();
 
-    ["roblox-sync", "security-mesh", "quarantine", "moderation"].forEach((lbl, i) => {
-      const ang = (i * Math.PI / 2) + t * 0.5;
-      ctx.strokeStyle = "rgba(56,189,248,0.09)";
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * 290, cy + Math.sin(ang) * 290); ctx.stroke();
-      ctx.fillStyle = "rgba(148,163,184,0.34)"; ctx.font = "10px monospace";
-      ctx.fillText(lbl, cx + Math.cos(ang) * 145 + 6, cy + Math.sin(ang) * 145 - 4);
-    });
+    // 3D rotating central Prism
+    const pts = [0, 1, 2].map(i => ({
+      x: cx + Math.cos(t + (i * Math.PI * 2) / 3) * r,
+      y: cy + Math.sin(t + (i * Math.PI * 2) / 3) * r * 0.85
+    }));
+    const inner = pts.map(p => ({ x: cx + (p.x - cx) * 0.45, y: cy + (p.y - cy) * 0.45 }));
 
-    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 36);
-    grad.addColorStop(0, "rgba(56,189,248,0.55)"); grad.addColorStop(0.5, "rgba(139,92,246,0.18)"); grad.addColorStop(1, "transparent");
-    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(cx, cy, 36, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(56,189,248,0.28)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y))); ctx.closePath(); ctx.stroke();
+    ctx.strokeStyle = "rgba(139,92,246,0.22)";
+    ctx.beginPath(); inner.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y))); ctx.closePath(); ctx.stroke();
+    pts.forEach((p, i) => { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(inner[i].x, inner[i].y); ctx.stroke(); });
 
-    const proj = nodes.map(n => {
-      const x1 = n.x * Math.cos(rotY) - n.z * Math.sin(rotY), z1 = n.z * Math.cos(rotY) + n.x * Math.sin(rotY);
-      const y2 = n.y * Math.cos(rotX) - z1 * Math.sin(rotX), z2 = z1 * Math.cos(rotX) + n.y * Math.sin(rotX);
-      const sc = 520 / (520 + z2);
-      return { x: cx + x1 * sc, y: cy + y2 * sc, s: n.s * sc };
-    });
-
-    for (let i = 0; i < proj.length; i++) {
-      for (let j = i + 1; j < proj.length; j++) {
-        const d = Math.hypot(proj[i].x - proj[j].x, proj[i].y - proj[j].y);
-        if (d < 88) { ctx.strokeStyle = `rgba(139,92,246,${(1 - d / 88) * 0.22})`; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(proj[i].x, proj[i].y); ctx.lineTo(proj[j].x, proj[j].y); ctx.stroke(); }
-      }
-    }
-
-    proj.forEach((p, idx) => { ctx.fillStyle = idx % 4 === 0 ? "rgba(56,189,248,0.75)" : "rgba(248,250,252,0.45)"; ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill(); });
-
-    if (activePing.alpha > 0) {
-      activePing.alpha += activePing.dir * 0.015;
-      if (activePing.alpha >= 1) activePing.dir = -0.6;
-      if (activePing.alpha <= 0) activePing.alpha = 0;
-      const p = proj[activePing.idx], ev = events[activePing.ev];
-      ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, activePing.alpha));
-      ctx.strokeStyle = ev.color; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p.x, p.y); ctx.stroke();
-      ctx.fillStyle = ev.color; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.font = "600 11px monospace"; ctx.fillStyle = ev.color; ctx.fillText(ev.title, p.x + 10, p.y - 4);
-      ctx.font = "10px monospace"; ctx.fillStyle = "#94A3B8"; ctx.fillText(ev.sub, p.x + 10, p.y + 10);
-      ctx.restore();
+    // Subtle feature links radiating from the Prism
+    if (w > 760) {
+      satNodes.forEach((s, i) => {
+        const a = s.ang + Math.sin(t * 0.8 + i) * 0.08;
+        const sx = cx + Math.cos(a) * (s.dist + w * 0.14);
+        const sy = cy + Math.sin(a) * s.dist;
+        ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(sx, sy); ctx.stroke();
+        ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "500 11px Inter, sans-serif"; ctx.fillStyle = "rgba(148,163,184,0.48)";
+        ctx.fillText(s.label, sx + (Math.cos(a) >= 0 ? 10 : -118), sy + 4);
+      });
     }
     requestAnimationFrame(draw);
   }

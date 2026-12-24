@@ -13,3 +13,6 @@ header+div,header+section,main>div:first-child,main>section:first-child,.hero,.s
 main,section,footer{position:relative;z-index:1}
 .card,.f-card,.bot-card,.module-card,.command-card,.stat-card,.panel,.bento-card{background:rgba(11,14,23,0.78)!important;backdrop-filter:blur(12px)!important;border:1px solid rgba(255,255,255,0.08)!important;border-radius:14px!important;transition:all 0.2s ease!important}
 .card:hover,.f-card:hover,.bot-card:hover,.module-card:hover{background:#111625!important;border-color:rgba(56,189,248,0.42)!important;box-shadow:0 8px 28px rgba(56,189,248,0.12)!important;transform:translateY(-2px)}
+
+.hero,.sec:first-of-type{text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+.hero h1,.sec:first-of-type h1,.hero p,.sec:first-of-type p{margin-left:auto!important;margin-right:auto!important}
