@@ -1,18 +1,16 @@
-/* PRISM SECURITY & AUTOMATION THEME — Wick x Circle x Double Counter Blend */
-:root{--bg:#05060A!important;--surface:#0B0E17!important;--surface-hover:#111625!important;--border:rgba(56,189,248,0.14)!important;--cyan:#38BDF8!important;--emerald:#8B5CF6!important;--text:#F8FAFC!important;--muted:#94A3B8!important}
-html,body{background:#05060A!important;background-image:radial-gradient(circle at 82% 14%,rgba(56,189,248,0.12) 0%,transparent 44%),radial-gradient(circle at 18% 82%,rgba(139,92,246,0.10) 0%,transparent 46%)!important;color:#F8FAFC!important;font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif!important}
-header,nav,.navbar{background:rgba(5,6,10,0.85)!important;backdrop-filter:blur(16px)!important;border-bottom:1px solid rgba(255,255,255,0.06)!important;padding:12px 0!important}
-header a,nav a,.navbar a{font-size:13px!important;font-weight:500!important;color:#94A3B8!important}
-header a:hover,nav a:hover,.navbar a:hover{color:#38BDF8!important}
-.brand,.logo{font-size:15px!important;font-weight:800!important;color:#FFFFFF!important}
-header+div,header+section,main>div:first-child,main>section:first-child,.hero,.sec:first-of-type{background:transparent!important;border:none!important;box-shadow:none!important;max-width:1160px!important;margin:0 auto!important;padding:78px 24px 64px!important;overflow:visible!important}
-.hero h1,.sec:first-of-type h1{font-size:clamp(2.3rem,4.3vw,3.5rem)!important;font-weight:800!important;line-height:1.12!important;letter-spacing:-0.04em!important;max-width:740px!important;margin:12px 0 18px!important;color:#FFFFFF!important;height:auto!important;overflow:visible!important}
-.btn-primary,a.btn-primary,button.btn-primary{background:linear-gradient(135deg,#38BDF8,#6366F1)!important;color:#040508!important;border-radius:10px!important;padding:11px 22px!important;font-size:13.5px!important;font-weight:800!important;border:none!important;box-shadow:0 4px 22px rgba(56,189,248,0.25)!important}
-.btn-secondary,a.btn-secondary,button.btn-secondary{background:rgba(255,255,255,0.04)!important;border:1px solid rgba(255,255,255,0.1)!important;border-radius:10px!important;color:#F8FAFC!important;font-size:13.5px!important;font-weight:600!important;padding:11px 20px!important}
-.btn-secondary:hover{border-color:#38BDF8!important;color:#38BDF8!important}
+/* PRISM CLEAN SAAS POLISH — Floating Pill Nav, Pulsing Stars & Organized Layout */
+:root{--bg:#06080F!important;--surface:#0C0F1A!important;--surface-hover:#121726!important;--border:rgba(255,255,255,0.08)!important;--cyan:#38BDF8!important;--emerald:#2EE59D!important;--text:#F8FAFC!important;--muted:#94A3B8!important}
+html,body{background:#06080F!important;background-image:radial-gradient(circle at 12% 24%,rgba(139,92,246,0.16) 0%,transparent 42%),radial-gradient(circle at 86% 18%,rgba(56,189,248,0.09) 0%,transparent 40%)!important;color:#F8FAFC!important;font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif!important}
+header,nav.navbar,.navbar{max-width:1120px!important;margin:16px auto 0!important;padding:12px 24px!important;background:rgba(12,15,26,0.78)!important;backdrop-filter:blur(16px)!important;border:1px solid rgba(255,255,255,0.09)!important;border-radius:16px!important;box-shadow:0 10px 30px rgba(0,0,0,0.35)!important}
+header a,nav a,.navbar a{font-size:13.5px!important;font-weight:500!important;color:#CBD5E1!important;transition:color 0.15s ease!important}
+header a:hover,nav a:hover,.navbar a:hover{color:#FFFFFF!important}
+a[href*="pricing"]{color:#FBBF24!important;font-weight:600!important}
+.brand,.logo{font-size:15.5px!important;font-weight:800!important;color:#FFFFFF!important}
+.hero,.sec:first-of-type{background:transparent!important;border:none!important;box-shadow:none!important;max-width:960px!important;margin:0 auto!important;padding:74px 24px 56px!important;text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+.hero h1,.sec:first-of-type h1{font-size:clamp(2.5rem,4.8vw,3.85rem)!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-0.035em!important;max-width:760px!important;margin:14px auto 18px!important;color:#FFFFFF!important}
+.hero p,.sec:first-of-type p{font-size:1.05rem!important;line-height:1.6!important;color:#94A3B8!important;max-width:580px!important;margin:0 auto 28px!important}
+.btn-primary,a.btn-primary,button.btn-primary{border-radius:10px!important;padding:11px 22px!important;font-size:13.5px!important;font-weight:700!important}
+.btn-secondary,a.btn-secondary,button.btn-secondary{background:rgba(255,255,255,0.05)!important;border:1px solid rgba(255,255,255,0.1)!important;border-radius:10px!important;color:#F8FAFC!important;font-size:13.5px!important;font-weight:600!important;padding:11px 22px!important}
 main,section,footer{position:relative;z-index:1}
-.card,.f-card,.bot-card,.module-card,.command-card,.stat-card,.panel,.bento-card{background:rgba(11,14,23,0.78)!important;backdrop-filter:blur(12px)!important;border:1px solid rgba(255,255,255,0.08)!important;border-radius:14px!important;transition:all 0.2s ease!important}
-.card:hover,.f-card:hover,.bot-card:hover,.module-card:hover{background:#111625!important;border-color:rgba(56,189,248,0.42)!important;box-shadow:0 8px 28px rgba(56,189,248,0.12)!important;transform:translateY(-2px)}
-
-.hero,.sec:first-of-type{text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important}
-.hero h1,.sec:first-of-type h1,.hero p,.sec:first-of-type p{margin-left:auto!important;margin-right:auto!important}
+.card,.f-card,.bot-card,.module-card,.command-card,.stat-card,.panel,.bento-card{background:rgba(12,15,26,0.76)!important;backdrop-filter:blur(12px)!important;border:1px solid rgba(255,255,255,0.08)!important;border-radius:14px!important;transition:all 0.2s ease!important}
+.card:hover,.f-card:hover,.bot-card:hover,.module-card:hover{background:#121726!important;border-color:rgba(56,189,248,0.38)!important;transform:translateY(-2px)}
