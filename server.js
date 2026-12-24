@@ -208,4 +208,5 @@ app.get("/prismapalooza",(req,res)=>res.redirect("/bot.html?id=prismapalooza"));
 app.get(["/prism","/prismapalooza"],(req,res)=>res.sendFile(path.join(__dirname,"public","bot.html")));
 
 app.get("/dashboard",(req,res)=>res.sendFile(path.join(__dirname,"public","dashboard.html")));
+app.get("/api/guild/:id/channels",async(req,res)=>{try{if(process.env.DISCORD_BOT_TOKEN&&!req.params.id.startsWith("demo")){const r=await fetch("https://discord.com"+req.params.id+"/channels",{headers:{Authorization:"Bot "+process.env.DISCORD_BOT_TOKEN}});const c=await r.json();if(Array.isArray(c))return res.json(c.filter(x=>x.type===0).map(x=>({id:x.id,name:"#"+x.name})));}}catch{}res.json([{id:"1",name:"#mod-logs"},{id:"2",name:"#automod-logs"},{id:"3",name:"#message-logs"},{id:"4",name:"#applications"},{id:"5",name:"#staff-chat"}]);});
 app.listen(PORT, () => console.log("Prismbot.xyz running at http://localhost:" + PORT));
