@@ -207,4 +207,5 @@ app.get("/prismapalooza",(req,res)=>res.redirect("/bot.html?id=prismapalooza"));
 
 app.get(["/prism","/prismapalooza"],(req,res)=>res.sendFile(path.join(__dirname,"public","bot.html")));
 
+app.get("/dashboard",(req,res)=>res.sendFile(path.join(__dirname,"public","dashboard.html")));
 app.listen(PORT, () => console.log("Prismbot.xyz running at http://localhost:" + PORT));
