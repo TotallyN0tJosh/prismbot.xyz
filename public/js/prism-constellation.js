@@ -1,63 +1,86 @@
 (() => {
   const old = document.getElementById("prism-3d-canvas"); if (old) old.remove();
   const oldPill = document.getElementById("prism-scroll-pill"); if (oldPill) oldPill.remove();
-
   const c = document.createElement("canvas");
   c.id = "prism-3d-canvas";
   c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block!important;";
   document.body.prepend(c);
   const ctx = c.getContext("2d");
-
-  const pill = document.createElement("div");
-  pill.id = "prism-scroll-pill";
-  pill.style.cssText = "position:fixed;right:22px;bottom:22px;z-index:50;background:rgba(11,13,19,0.88);backdrop-filter:blur(14px);border:1px solid rgba(139, 92, 246,0.35);border-radius:12px;padding:11px 15px;max-width:285px;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,0.5);";
-  document.body.appendChild(pill);
-
-  const stages = [
-    { tag: "NORTHSTAR PULSE • 14ms", text: "Shard telemetry healthy • Quarantine & AutoMod armed.", col: "#38BDF8", amp: 46 },
-    { tag: "ROBLOX SYNC • /verify", text: "Live group rank verification & ER:LC shift management.", col: "#38BDF8", amp: 62 },
-    { tag: "ECONOMY • /expedition", text: "11 mini-games, daily streaks, auctions & crew banks.", col: "#38BDF8", amp: 54 },
-    { tag: "PRISM PREMIUM • CUSTOM", text: "Per-server bot profile, anti-nuke & visual rule builder.", col: "#38BDF8", amp: 70 }
-  ];
-
-  let w, h, scrollY = 0, t = 0, lastIdx = -1;
+  let w, h, mx = 0, my = 0, scrollY = 0, t = 0;
   const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
   window.addEventListener("resize", resize); resize();
+  window.addEventListener("mousemove", e => { mx = (e.clientX / w - 0.5) * 2; my = (e.clientY / h - 0.5) * 2; });
   window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
 
-  function loop() {
-    t += 1;
+  const nodes = Array.from({ length: 78 }, (_, i) => {
+    const phi = Math.acos(1 - 2 * (i + 0.5) / 78);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    const r = 130 + (i % 5) * 34;
+    return { x: r * Math.sin(phi) * Math.cos(theta), y: r * Math.sin(phi) * Math.sin(theta), z: r * Math.cos(phi), s: i % 7 === 0 ? 2.4 : 1.3 };
+  });
+
+  const events = [
+    { title: "Roblox Sync", sub: "group rank verified", color: "#38BDF8" },
+    { title: "Quarantine Shield", sub: "perimeter armed • 0ms", color: "#8B5CF6" },
+    { title: "28-Filter AutoMod", sub: "raid & phishing blocked", color: "#38BDF8" },
+    { title: "Module Audit Logs", sub: "!purge & cases routed", color: "#A78BFA" }
+  ];
+  let activePing = { idx: 2, ev: 0, alpha: 0.02, dir: 1 };
+  setInterval(() => { activePing = { idx: Math.floor(Math.random() * 24), ev: (activePing.ev + 1) % events.length, alpha: 0.02, dir: 1 }; }, 3800);
+
+  function draw() {
+    t += 0.0035;
     ctx.clearRect(0, 0, w, h);
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - h);
-    const progress = Math.min(0.999, Math.max(0, scrollY / maxScroll));
-    const idx = Math.floor(progress * stages.length);
-    const st = stages[idx];
+    const shift = Math.min(scrollY / 650, 1);
+    const cx = w * (0.72 - shift * 0.22) + mx * 18;
+    const cy = h * (0.44 + shift * 0.06) + my * 14;
+    const rotY = t + mx * 0.25, rotX = t * 0.4 + my * 0.18;
 
-    if (idx !== lastIdx) {
-      lastIdx = idx;
-      pill.innerHTML = `<div style="display:flex;align-items:center;gap:6px;font-family:monospace;font-size:11px;font-weight:700;color:${st.col};margin-bottom:3px;"><span style="width:7px;height:7px;border-radius:50%;background:${st.col};box-shadow:0 0 8px ${st.col};"></span>${st.tag}</div><div style="font-size:12px;color:#CBD5E1;line-height:1.4;">${st.text}</div>`;
-    }
+    ctx.strokeStyle = "rgba(139,92,246,0.11)"; ctx.lineWidth = 1;
+    [95, 165, 245].forEach(rad => { ctx.beginPath(); ctx.arc(cx, cy, rad + shift * 35, 0, Math.PI * 2); ctx.stroke(); });
 
-    // Live 3D NorthStar Pulse Wave across lower-right horizon
-    const baseY = h * 0.56;
-    [
-      { col: "rgba(139, 92, 246,0.28)", w: 2, phase: 0, scale: 1 },
-      { col: "rgba(56,189,248,0.22)", w: 1.4, phase: 1.4, scale: 0.72 }
-    ].forEach(line => {
-      ctx.strokeStyle = line.col;
-      ctx.lineWidth = line.w;
-      ctx.beginPath();
-      for (let x = w * 0.35; x <= w; x += 8) {
-        const norm = (x - w * 0.35) / (w * 0.65);
-        const envelope = Math.sin(norm * Math.PI);
-        const pulse = Math.sin(x * 0.022 - t * 0.055 + line.phase) * Math.cos(x * 0.008 + t * 0.02);
-        const y = baseY + pulse * st.amp * line.scale * envelope;
-        if (x === w * 0.35) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
+    ["roblox-sync", "security-mesh", "quarantine", "moderation"].forEach((lbl, i) => {
+      const ang = (i * Math.PI / 2) + t * 0.5;
+      ctx.strokeStyle = "rgba(56,189,248,0.09)";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * 290, cy + Math.sin(ang) * 290); ctx.stroke();
+      ctx.fillStyle = "rgba(148,163,184,0.34)"; ctx.font = "10px monospace";
+      ctx.fillText(lbl, cx + Math.cos(ang) * 145 + 6, cy + Math.sin(ang) * 145 - 4);
     });
 
-    requestAnimationFrame(loop);
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 36);
+    grad.addColorStop(0, "rgba(56,189,248,0.55)"); grad.addColorStop(0.5, "rgba(139,92,246,0.18)"); grad.addColorStop(1, "transparent");
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(cx, cy, 36, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+
+    const proj = nodes.map(n => {
+      const x1 = n.x * Math.cos(rotY) - n.z * Math.sin(rotY), z1 = n.z * Math.cos(rotY) + n.x * Math.sin(rotY);
+      const y2 = n.y * Math.cos(rotX) - z1 * Math.sin(rotX), z2 = z1 * Math.cos(rotX) + n.y * Math.sin(rotX);
+      const sc = 520 / (520 + z2);
+      return { x: cx + x1 * sc, y: cy + y2 * sc, s: n.s * sc };
+    });
+
+    for (let i = 0; i < proj.length; i++) {
+      for (let j = i + 1; j < proj.length; j++) {
+        const d = Math.hypot(proj[i].x - proj[j].x, proj[i].y - proj[j].y);
+        if (d < 88) { ctx.strokeStyle = `rgba(139,92,246,${(1 - d / 88) * 0.22})`; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(proj[i].x, proj[i].y); ctx.lineTo(proj[j].x, proj[j].y); ctx.stroke(); }
+      }
+    }
+
+    proj.forEach((p, idx) => { ctx.fillStyle = idx % 4 === 0 ? "rgba(56,189,248,0.75)" : "rgba(248,250,252,0.45)"; ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill(); });
+
+    if (activePing.alpha > 0) {
+      activePing.alpha += activePing.dir * 0.015;
+      if (activePing.alpha >= 1) activePing.dir = -0.6;
+      if (activePing.alpha <= 0) activePing.alpha = 0;
+      const p = proj[activePing.idx], ev = events[activePing.ev];
+      ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, activePing.alpha));
+      ctx.strokeStyle = ev.color; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ctx.fillStyle = ev.color; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "600 11px monospace"; ctx.fillStyle = ev.color; ctx.fillText(ev.title, p.x + 10, p.y - 4);
+      ctx.font = "10px monospace"; ctx.fillStyle = "#94A3B8"; ctx.fillText(ev.sub, p.x + 10, p.y + 10);
+      ctx.restore();
+    }
+    requestAnimationFrame(draw);
   }
-  loop();
+  draw();
 })();
