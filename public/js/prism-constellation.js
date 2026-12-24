@@ -13,17 +13,27 @@
   window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
 
   const stages = [
-    { title: "Quarantine Shield", sub: "perimeter armed • 0ms", c1: "#38BDF8", c2: "#8B5CF6", px: 0.76, py: 0.36 },
-    { title: "Roblox Group Sync", sub: "rank verified & synced", c1: "#2EE59D", c2: "#38BDF8", px: 0.78, py: 0.45 },
-    { title: "Prismapalooza Ledger", sub: "economy & streaks active", c1: "#A78BFA", c2: "#2EE59D", px: 0.74, py: 0.50 },
-    { title: "Prism Premium", sub: "anti-nuke & custom branding", c1: "#38BDF8", c2: "#C084FC", px: 0.76, py: 0.42 }
+    [
+      { cmd: "/quarantine • Security", desc: "Isolates threats & strips roles instantly", col: "#38BDF8", dx: -195, dy: 110 },
+      { cmd: "!automod • Filter", desc: "Blocks raid spam & phishing links 24/7", col: "#8B5CF6", dx: -150, dy: -125 }
+    ],
+    [
+      { cmd: "/verify • Roblox Sync", desc: "Links Roblox accounts & syncs group ranks", col: "#2EE59D", dx: -205, dy: 95 },
+      { cmd: "/session • ER:LC Tools", desc: "Manages private server shifts & logs", col: "#38BDF8", dx: -145, dy: -120 }
+    ],
+    [
+      { cmd: "/expedition • Economy", desc: "11 interactive mini-games & daily streaks", col: "#A78BFA", dx: -200, dy: 115 },
+      { cmd: "/auction • Trading", desc: "Safe player-to-player market & crews", col: "#2EE59D", dx: -155, dy: -115 }
+    ],
+    [
+      { cmd: "/botprofile • Premium", desc: "Custom per-server avatar, bio & banner", col: "#38BDF8", dx: -210, dy: 105 },
+      { cmd: "/autopunish • Rules", desc: "Automated warning escalation & anti-nuke", col: "#C084FC", dx: -150, dy: -120 }
+    ]
   ];
 
-  const dust = Array.from({ length: 42 }, (_, i) => ({
-    x: ((i * 73) % 100) / 100,
-    y: ((i * 41) % 100) / 100,
-    r: (i % 3 === 0) ? 1.5 : 0.9,
-    sp: 0.15 + (i % 5) * 0.06
+  const dust = Array.from({ length: 40 }, (_, i) => ({
+    x: ((i * 73) % 100) / 100, y: ((i * 41) % 100) / 100,
+    r: i % 3 === 0 ? 1.5 : 0.9, sp: 0.14 + (i % 5) * 0.05
   }));
 
   function loop() {
@@ -32,37 +42,18 @@
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - h);
     const progress = Math.min(0.999, Math.max(0, scrollY / maxScroll));
     const idx = Math.floor(progress * stages.length);
-    const st = stages[idx];
+    const beams = stages[idx];
 
-    // Subtle ambient star dust
     dust.forEach(d => {
       const dy = ((d.y * h - scrollY * d.sp) % h + h) % h;
-      ctx.fillStyle = "rgba(248,250,252,0.22)";
+      ctx.fillStyle = "rgba(248,250,252,0.2)";
       ctx.beginPath(); ctx.arc(d.x * w, dy, d.r, 0, Math.PI * 2); ctx.fill();
     });
 
-    const cx = w * st.px + mx * 22;
-    const cy = h * st.py + my * 16 + Math.sin(t * 0.02) * 8;
-    const r = 108;
-    const ang = t * 0.004 + progress * Math.PI * 1.5;
-
-    // Refracted light beam connecting prism core to telemetry node
-    const nx = cx - 170 + Math.cos(t * 0.015) * 14;
-    const ny = cy + 125 + Math.sin(t * 0.015) * 12;
-
-    const beam = ctx.createLinearGradient(cx, cy, nx, ny);
-    beam.addColorStop(0, st.c1);
-    beam.addColorStop(1, st.c2);
-    ctx.strokeStyle = beam;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.stroke();
-
-    // Soft prism dispersion fan
-    const fan = ctx.createLinearGradient(cx, cy, cx + 260, cy - 90);
-    fan.addColorStop(0, "rgba(139,92,246,0.13)");
-    fan.addColorStop(1, "transparent");
-    ctx.fillStyle = fan;
-    ctx.beginPath(); ctx.moveTo(cx, cy - 6); ctx.lineTo(cx + 260, cy - 130); ctx.lineTo(cx + 260, cy - 40); ctx.lineTo(cx, cy + 6); ctx.closePath(); ctx.fill();
+    const cx = w * 0.78 + mx * 20;
+    const cy = h * 0.44 + my * 15 + Math.sin(t * 0.02) * 8;
+    const r = 104;
+    const ang = t * 0.004 + progress * Math.PI * 1.6;
 
     // 3D wireframe prism
     const pts = [0, 1, 2].map(i => ({
@@ -71,31 +62,31 @@
     }));
     const inner = pts.map(p => ({ x: cx + (p.x - cx) * 0.5, y: cy + (p.y - cy) * 0.5 }));
 
-    ctx.strokeStyle = "rgba(56,189,248,0.36)";
-    ctx.lineWidth = 1.3;
-    ctx.beginPath();
-    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-    ctx.closePath(); ctx.stroke();
-
+    ctx.strokeStyle = "rgba(56,189,248,0.36)"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y))); ctx.closePath(); ctx.stroke();
     ctx.strokeStyle = "rgba(139,92,246,0.28)";
-    ctx.beginPath();
-    inner.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-    ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); inner.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y))); ctx.closePath(); ctx.stroke();
     pts.forEach((p, i) => { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(inner[i].x, inner[i].y); ctx.stroke(); });
 
-    // Glowing telemetry node + crisp callout label
-    const glow = ctx.createRadialGradient(nx, ny, 0, nx, ny, 24);
-    glow.addColorStop(0, st.c2);
-    glow.addColorStop(1, "transparent");
-    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(nx, ny, 24, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(nx, ny, 3.2, 0, Math.PI * 2); ctx.fill();
+    // Multi-beam module & command callouts
+    beams.forEach((b, bi) => {
+      const nx = cx + b.dx + Math.cos(t * 0.015 + bi) * 10;
+      const ny = cy + b.dy + Math.sin(t * 0.015 + bi) * 10;
+      const g = ctx.createLinearGradient(cx, cy, nx, ny);
+      g.addColorStop(0, "rgba(139,92,246,0.25)"); g.addColorStop(1, b.col);
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.stroke();
 
-    ctx.font = "700 12px monospace";
-    ctx.fillStyle = st.c1;
-    ctx.fillText(st.title, nx + 14, ny - 3);
-    ctx.font = "11px monospace";
-    ctx.fillStyle = "#94A3B8";
-    ctx.fillText(st.sub, nx + 14, ny + 13);
+      const halo = ctx.createRadialGradient(nx, ny, 0, nx, ny, 20);
+      halo.addColorStop(0, b.col); halo.addColorStop(1, "transparent");
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(nx, ny, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#FFF"; ctx.beginPath(); ctx.arc(nx, ny, 2.8, 0, Math.PI * 2); ctx.fill();
+
+      ctx.font = "700 11.5px monospace"; ctx.fillStyle = b.col;
+      ctx.fillText(b.cmd, nx - 175, ny - 4);
+      ctx.font = "10.5px sans-serif"; ctx.fillStyle = "#94A3B8";
+      ctx.fillText(b.desc, nx - 175, ny + 11);
+    });
 
     requestAnimationFrame(loop);
   }
