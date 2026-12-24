@@ -77,82 +77,82 @@ const PRISM_BOTS = {
           {
             "name": "/automod enable",
             "tier": "standard",
-            "desc": "Enable AutoMod on the server."
+            "desc": "Enable AutoMod."
           },
           {
             "name": "/automod disable",
             "tier": "standard",
-            "desc": "Disable AutoMod on the server."
+            "desc": "Disable AutoMod."
           },
           {
             "name": "/automod list",
             "tier": "standard",
-            "desc": "View all active AutoMod filters and status."
+            "desc": "View all AutoMod filters."
           },
           {
             "name": "/automod toggle",
             "tier": "standard",
-            "desc": "Enable or disable an AutoMod filter."
+            "desc": "Toggle an AutoMod filter."
           },
           {
             "name": "/automod toggle-extra",
             "tier": "premium",
-            "desc": "Toggle extra Premium filters (Message Wall, Newlines, Ghost Mentions)."
+            "desc": "Toggle extra Premium filters."
           },
           {
             "name": "/automod enableall",
             "tier": "premium",
-            "desc": "Enable AutoMod and turn on ALL 27 filters at once."
+            "desc": "Turn on ALL filters at once."
           },
           {
             "name": "/automod disableall",
             "tier": "premium",
-            "desc": "Disable AutoMod and turn off all filters at once."
+            "desc": "Turn off all filters at once."
           },
           {
             "name": "/automod badwords",
             "tier": "premium",
-            "desc": "Manage custom blocked words and phrases."
+            "desc": "Manage blocked words."
           },
           {
             "name": "/automod whitelist",
             "tier": "premium",
-            "desc": "Allow specific website domains through the Links filter."
+            "desc": "Allow domains through Links filter."
           },
           {
             "name": "/automod gifrole",
             "tier": "premium",
-            "desc": "Allow or remove roles that can send GIFs without triggering link filters."
+            "desc": "Allow roles to send GIFs."
           },
           {
             "name": "/automod limits",
             "tier": "premium",
-            "desc": "Customize capital letter, newline, and mention thresholds."
+            "desc": "Customize filter trigger limits."
           },
           {
             "name": "/automod message",
             "tier": "premium",
-            "desc": "Customize the warning message for core filters."
+            "desc": "Customize filter warning message."
           },
           {
             "name": "/automod message-extra",
             "tier": "premium",
-            "desc": "Customize the warning message for extra Premium filters."
+            "desc": "Customize extra filter warning message."
           },
           {
             "name": "/automod test",
             "tier": "premium",
-            "desc": "Test a specific AutoMod filter rule."
+            "desc": "Test an AutoMod filter."
           },
           {
             "name": "/testfilter",
             "tier": "premium",
-            "desc": "Test a message against Prism AutoMod live in chat."
+            "desc": "Test a message against Prism AutoMod."
           },
           {
             "name": "/autoslowmode",
             "tier": "premium",
-            "desc": "Automatically adjust channel slowmode based on chat speed."
+            "desc": "Auto-adjust slowmode by chat speed."
           }
         ]
       },
