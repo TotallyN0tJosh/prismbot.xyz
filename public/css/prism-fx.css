@@ -16,3 +16,6 @@ header a:hover,nav a:hover,.navbar a:hover{color:#FFFFFF!important}
 
 main,section,footer{position:relative;z-index:1}
 .card,.f-card,.bot-card,.module-card,.command-card,.stat-card,.panel,.bento-card{background:rgba(11,13,20,0.68)!important;backdrop-filter:blur(12px)!important}
+
+.hero,.sec:first-of-type{padding-top:110px!important;overflow:visible!important}
+.hero h1,.sec:first-of-type h1{font-size:clamp(2.4rem,4.4vw,3.65rem)!important;line-height:1.12!important;margin-top:12px!important}
